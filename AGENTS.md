@@ -31,6 +31,7 @@ Site portfolio personnel monopage (SPA) pour **Abdu**, inspiré par les standard
 | `emil-design-eng` | Global / Antigravity | Polish UI & micro-interactions | Philosophie d'ingénierie design, finitions soignées et détails invisibles qui font la qualité. |
 | `animate` | Global / Antigravity | Création d'animations & transitions | Construire des animations physiques et interactives de zéro (framer-motion, CSS). |
 | `review-animations` | Global / Antigravity | Revue de motion design | Évaluer et critiquer le code d'animation selon un standard d'excellence élevé. |
+| `agent-reach` | Global (`.agents`) / Antigravity | Recherche web, veille & contenu en ligne | Recherche et extraction d'informations multi-plateformes (Web via Jina/Exa, GitHub, etc.) sans inventer de scraper. |
 
 ---
 
