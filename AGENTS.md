@@ -31,6 +31,10 @@ Site portfolio personnel monopage (SPA) pour **Abdu**, inspiré par les standard
 | `emil-design-eng` | Global / Antigravity | Polish UI & micro-interactions | Philosophie d'ingénierie design, finitions soignées et détails invisibles qui font la qualité. |
 | `animate` | Global / Antigravity | Création d'animations & transitions | Construire des animations physiques et interactives de zéro (framer-motion, CSS). |
 | `review-animations` | Global / Antigravity | Revue de motion design | Évaluer et critiquer le code d'animation selon un standard d'excellence élevé. |
+| `react-patterns` | Global / ECC (`~/.agents/skills`) | Architecture React 19 & hooks | Pratiques avancées React 19, hooks discipline, limites de composants et performance. |
+| `vite-patterns` | Global / ECC (`~/.agents/skills`) | Tooling Vite & bundling | Optimisation de la configuration Vite 8, fast HMR et réglages de build. |
+| `frontend-a11y` | Global / ECC (`~/.agents/skills`) | Accessibilité & conformité WCAG | Pratiques d'accessibilité ARIA, navigation au clavier et support des lecteurs d'écran. |
+| `security-review` | Global / ECC (`~/.agents/skills`) | Sécurité & intégrité du code | Audit de sécurité des dépendances, politique CSP pour GitHub Pages et bonnes pratiques. |
 | `agent-reach` | Global (`.agents`) / Antigravity | Recherche web, veille & contenu en ligne | Recherche et extraction d'informations multi-plateformes (Web via Jina/Exa, GitHub, etc.) sans inventer de scraper. |
 
 ---
