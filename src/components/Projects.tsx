@@ -89,6 +89,97 @@ function FormattedReadme({ content }: { content: string }) {
 
 function ProjectCoverMockup({ repo }: { repo: string }) {
   switch (repo) {
+    case "soma":
+      return (
+        <div className="mockup-container">
+          <div className="phone-mockup">
+            <div className="phone-notch" />
+            <div className="phone-card-content">
+              <div style={{ fontSize: "0.8rem", fontWeight: 700, color: "#fff" }}>Soma • Séance A</div>
+              <div style={{ fontSize: "0.68rem", color: "rgba(255,255,255,0.65)" }}>6 exercices, 3 séries</div>
+              <div className="phone-chip-group">
+                <span className="phone-chip" style={{ background: "rgba(255,130,89,0.28)", color: "#ffb59a" }}>Pompes</span>
+                <span className="phone-chip" style={{ background: "rgba(255,130,89,0.28)", color: "#ffb59a" }}>Tractions</span>
+              </div>
+            </div>
+            <div className="phone-card-content" style={{ background: "rgba(255,130,89,0.16)", border: "1px solid rgba(255,130,89,0.28)" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.68rem", color: "#ffb59a", fontWeight: 600 }}>
+                <span>Repos</span>
+                <span>01:30</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+
+    case "poulpo":
+      return (
+        <div className="mockup-container">
+          <div className="browser-mockup">
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <span style={{ fontSize: "0.8rem", fontWeight: 700, color: "#fff" }}>Poulpo • Neo4j</span>
+              <span className="mockup-badge" style={{ background: "rgba(139,92,246,0.24)", color: "#c4b5fd", borderColor: "rgba(196,181,253,0.3)" }}>Niveau 4</span>
+            </div>
+            <div className="mockup-item-row">
+              <span>Modèle graphe</span>
+              <span style={{ fontSize: "0.7rem", color: "#4ade80" }}>8 / 10 leçons</span>
+            </div>
+            <div className="mockup-item-row" style={{ background: "rgba(255,255,255,0.04)" }}>
+              <span>Cypher : MATCH &amp; RETURN</span>
+              <span style={{ fontSize: "0.7rem", color: "#7dd3fc" }}>QCM</span>
+            </div>
+            <div style={{ display: "flex", gap: "4px" }}>
+              {[0, 1, 2, 3, 4].map((i) => (
+                <span key={i} style={{ flex: 1, height: "4px", borderRadius: "2px", background: i < 4 ? "#a78bfa" : "rgba(255,255,255,0.12)" }} />
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+
+    case "aeris":
+      return (
+        <div className="mockup-container">
+          <div className="editorial-mockup" style={{ background: "rgba(24,22,20,0.9)" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <span style={{ fontSize: "0.82rem", fontWeight: 700, color: "#fff", letterSpacing: "0.16em" }}>AERIS</span>
+              <span style={{ fontSize: "0.68rem", color: "rgba(255,255,255,0.6)" }}>FR / EN / DE / ES / IT</span>
+            </div>
+            <div className="mockup-item-row" style={{ background: "rgba(255,255,255,0.08)" }}>
+              <span>Moustiquaire 2 vantaux</span>
+              <span className="mockup-badge" style={{ background: "rgba(245,158,11,0.2)", color: "#fcd34d", borderColor: "rgba(252,211,77,0.3)" }}>Sur-mesure</span>
+            </div>
+            <div style={{ display: "flex", gap: "6px", alignItems: "center" }}>
+              {["#f5f0e8", "#2f2f2f", "#8b5a2b", "#3b4a3a"].map((color) => (
+                <span key={color} style={{ width: "16px", height: "16px", borderRadius: "50%", background: color, border: "1px solid rgba(255,255,255,0.25)" }} />
+              ))}
+              <span style={{ fontSize: "0.68rem", color: "rgba(255,255,255,0.6)", marginLeft: "4px" }}>RAL 9016, 7016, 8014</span>
+            </div>
+          </div>
+        </div>
+      );
+
+    case "Test-Attack":
+      return (
+        <div className="mockup-container">
+          <div className="browser-mockup">
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <span style={{ fontSize: "0.8rem", fontWeight: 700, color: "#fff" }}>TestAttack • LLM × Base64</span>
+              <span className="mockup-badge" style={{ background: "rgba(239,68,68,0.2)", color: "#fca5a5", borderColor: "rgba(252,165,165,0.3)" }}>Red teaming</span>
+            </div>
+            <div className="mockup-item-row">
+              <span>llama-3.2-3b-instruct</span>
+              <span style={{ fontSize: "0.72rem", color: "#fca5a5" }}>ASR ×1,8</span>
+            </div>
+            <div className="mockup-item-row" style={{ background: "rgba(255,255,255,0.04)" }}>
+              <span>gemma-3-4b-it</span>
+              <span style={{ fontSize: "0.72rem", color: "#7dd3fc" }}>ASR 1,7 %</span>
+            </div>
+            <div style={{ fontSize: "0.66rem", color: "rgba(255,255,255,0.55)" }}>100 prompts, évaluation 100 % locale</div>
+          </div>
+        </div>
+      );
+
     case "facto":
       return (
         <div className="mockup-container">
@@ -133,19 +224,21 @@ function ProjectCoverMockup({ repo }: { repo: string }) {
         </div>
       );
 
-    case "greenpaysages":
+    case "green-paysages":
       return (
         <div className="mockup-container">
           <div className="editorial-mockup">
-            <div style={{ fontSize: "0.82rem", fontWeight: 700, color: "#4ade80", letterSpacing: "0.05em" }}>GREEN PAYSAGES</div>
-            <div className="slider-graphic-box">
-              <span style={{ position: "absolute", left: "10px", fontSize: "0.68rem", color: "#fff", fontWeight: 600 }}>Avant</span>
-              <div className="slider-graphic-handle" />
-              <span style={{ position: "absolute", right: "10px", fontSize: "0.68rem", color: "#fff", fontWeight: 600 }}>Après</span>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <span style={{ fontSize: "0.82rem", fontWeight: 700, color: "#4ade80", letterSpacing: "0.05em" }}>GREEN PAYSAGES</span>
+              <span style={{ fontSize: "0.66rem", color: "rgba(255,255,255,0.6)" }}>Astro 5</span>
+            </div>
+            <div className="mockup-item-row" style={{ background: "rgba(255,255,255,0.08)" }}>
+              <span>Demande de devis</span>
+              <span className="mockup-badge" style={{ background: "rgba(34,197,94,0.2)", color: "#4ade80", borderColor: "rgba(74,222,128,0.3)" }}>Particuliers</span>
             </div>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span style={{ fontSize: "0.72rem", color: "rgba(255,255,255,0.7)" }}>Crédit d'Impôt SAP 50%</span>
-              <span className="mockup-badge" style={{ background: "rgba(34,197,94,0.2)", color: "#4ade80", border: "1px solid rgba(74,222,128,0.3)" }}>4.9/5 ★</span>
+              <span style={{ fontSize: "0.7rem", color: "rgba(255,255,255,0.65)" }}>WCAG 2.2 AA, mobile 360 à 1920 px</span>
+              <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#4ade80" }} />
             </div>
           </div>
         </div>
@@ -355,6 +448,10 @@ function ProjectCoverMockup({ repo }: { repo: string }) {
 }
 
 const coverClassMap: Record<string, string> = {
+  soma: "cover-soma",
+  poulpo: "cover-poulpo",
+  aeris: "cover-aeris",
+  "Test-Attack": "cover-test-attack",
   "cinelyon-app": "cover-cinelyon-app",
   cinelyon: "cover-cinelyon",
   hodos: "cover-hodos",
@@ -366,7 +463,7 @@ const coverClassMap: Record<string, string> = {
   qwirkle: "cover-qwirkle",
   "Hide-Letterboxd-Rating": "cover-hide-letterboxd",
   portfolio: "cover-portfolio",
-  greenpaysages: "cover-greenpaysages",
+  "green-paysages": "cover-green-paysages",
   BeeperLite: "cover-beeperlite",
   chatbot: "cover-chatbot",
   "erreur-prix": "cover-erreur-prix",

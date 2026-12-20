@@ -11,6 +11,184 @@ export interface FeaturedProject {
 
 export const featuredProjects: FeaturedProject[] = [
   {
+    name: "Soma",
+    repo: "soma",
+    description: {
+      fr: "Carnet d'entraînement de musculation : séances A/B, suivi des séries et statistiques hebdomadaires, installable en PWA.",
+      en: "Workout log for strength training: A/B sessions, set tracking and weekly stats, installable as a PWA.",
+    },
+    tags: ["JavaScript", "PWA", "Offline-First", "Web"],
+    github: "https://github.com/abdu-63/soma",
+    live: "https://soma-three-wheat.vercel.app",
+    readme: {
+      fr: `### Présentation
+**Soma** est un carnet d'entraînement de musculation pensé pour le téléphone : deux séances alternées A et B, 12 exercices illustrés, suivi des séries, chrono de repos et statistiques hebdomadaires. L'application fonctionne sans compte ni backend, toutes les données restant dans le \`localStorage\` du navigateur.
+
+### Fonctionnalités clés
+- **Séances A et B** : 6 exercices par séance avec illustration animée, muscles ciblés, séries, répétitions et conseils d'exécution. La séance suivante est proposée automatiquement en alternance.
+- **Lecteur de séance** : validation série par série, correction possible, pause et reprise. Un rechargement de page reprend la séance exactement où elle en était.
+- **Chrono de repos** : 90 s sur les exercices polyarticulaires, 60 s sur les autres, réglable par pas de 15 s, avec carillon et vibration à la fin.
+- **Progrès** : objectif de 3 séances par semaine, statistiques globales, historique des 8 dernières séances et repères de progression.
+- **PWA hors-ligne** : service worker précachant la coquille et les 12 illustrations, installable sur l'écran d'accueil iOS ou Android.
+- **Thème et réglages** : apparence Auto, Clair ou Sombre, son de fin de repos, effacement des données avec confirmation.
+
+### Architecture & Choix Techniques
+- **Stack** : HTML, CSS et JavaScript natifs, sans framework ni bundler, avec un service worker et un manifeste PWA.
+- **Points techniques notables** :
+  - **100 % local** : persistance dans \`localStorage\` encapsulée dans des \`try/catch\`, aucun appel réseau.
+  - **Animations physiques** : feuilles modales, sélecteur segmenté et indicateur d'onglet pilotés par un vrai ressort, interruptible à tout moment.
+  - **Accessibilité** : cibles tactiles de 44 px minimum, contrastes vérifiés dans les deux thèmes, piège de focus dans les feuilles, fermeture par Échap et respect de \`prefers-reduced-motion\`.`,
+      en: `### Overview
+**Soma** is a strength-training log designed for the phone: two alternating A and B sessions, 12 illustrated exercises, set tracking, rest timer and weekly statistics. The app works without an account or backend, with all data stored in the browser's \`localStorage\`.
+
+### Key Features
+- **A and B Sessions**: 6 exercises per session with animated illustrations, target muscles, sets, reps and form cues. The next session is proposed automatically in alternating order.
+- **Session Player**: validate sets one by one, correct mistakes, pause and resume. Reloading the page resumes the session exactly where it stopped.
+- **Rest Timer**: 90 s for compound exercises, 60 s for the others, adjustable in 15 s steps, with a chime and vibration at the end.
+- **Progress**: a goal of 3 sessions per week, global statistics, history of the last 8 sessions and progression milestones.
+- **Offline PWA**: a service worker precaches the app shell and the 12 illustrations, installable on an iOS or Android home screen.
+- **Theme and Settings**: Auto, Light or Dark appearance, rest chime toggle and data reset with confirmation.
+
+### Architecture & Tech Stack
+- **Stack**: native HTML, CSS and JavaScript, with no framework or bundler, plus a service worker and a PWA manifest.
+- **Technical Highlights**:
+  - **Fully Local**: data persisted in \`localStorage\` wrapped in \`try/catch\`, with no network calls.
+  - **Physical Animations**: sheets, segmented control and tab indicator driven by a real interruptible spring.
+  - **Accessibility**: 44 px minimum touch targets, contrast checked in both themes, focus trap in sheets, Escape to close and \`prefers-reduced-motion\` support.`,
+    },
+  },
+  {
+    name: "Poulpo",
+    repo: "poulpo",
+    description: {
+      fr: "Réviser le NoSQL, Java et le Machine Learning en s'amusant, façon Duolingo.",
+      en: "Review NoSQL, Java and Machine Learning through Duolingo-style lessons.",
+    },
+    tags: ["JavaScript", "PWA", "Éducation", "Web App"],
+    github: "https://github.com/abdu-63/poulpo",
+    live: "https://poulpo.vercel.app",
+    readme: {
+      fr: `### Présentation
+**Poulpo** est une application web de révision qui transforme les cours NoSQL, Java et Machine Learning en leçons façon Duolingo. L'application est en ligne sur poulpo.vercel.app et tient dans un seul fichier \`index.html\`, sans build ni dépendance.
+
+### Fonctionnalités clés
+- **Trois cours, un sélecteur** : NoSQL (Cassandra, MongoDB, Redis, Neo4j), Java (POO, TP, examen) et Machine Learning.
+- **56 leçons et 329 exercices** : QCM, réponses à taper et exercices à reconstituer en blocs, accompagnés de 96 questions de cours.
+- **Parcours progressifs** : neuf parcours qui débloquent les leçons une à une, avec 5 cœurs par leçon, XP et série quotidienne conservés entre les versions.
+- **Panneaux de cours et d'énoncés** : rappels du cours, schémas et énoncés des TP intégrés directement dans les leçons.
+- **PWA hors-ligne** : manifeste, service worker et icônes pour installer l'application sur l'écran d'accueil.
+
+### Architecture & Choix Techniques
+- **Stack** : HTML, CSS et JavaScript natifs dans un unique \`index.html\`, sans framework ni serveur obligatoire.
+- **Points techniques notables** :
+  - **Zéro dépendance** : aucun build, l'application fonctionne aussi hors-ligne une fois installée.
+  - **Contenu versionné par identifiants stables** : la progression des leçons validées, l'XP et la série survivent aux ajouts de modules.
+  - **Parcours et cœurs** : logique de déblocage séquentiel et de vies par leçon inspirée des applications d'apprentissage grand public.`,
+      en: `### Overview
+**Poulpo** is a study web app that turns NoSQL, Java and Machine Learning courses into Duolingo-style lessons. It is live at poulpo.vercel.app and fits in a single \`index.html\` file, with no build step or dependencies.
+
+### Key Features
+- **Three Courses, One Selector**: NoSQL (Cassandra, MongoDB, Redis, Neo4j), Java (OOP, labs, exam) and Machine Learning.
+- **56 Lessons and 329 Exercises**: multiple-choice questions, typed answers and block-building exercises, plus 96 course review questions.
+- **Progressive Paths**: nine paths unlocking lessons one by one, with 5 hearts per lesson, XP and daily streaks kept across versions.
+- **Course and Assignment Panels**: course recaps, diagrams and lab statements embedded directly in the lessons.
+- **Offline PWA**: manifest, service worker and icons to install the app on a home screen.
+
+### Architecture & Tech Stack
+- **Stack**: native HTML, CSS and JavaScript in a single \`index.html\`, with no framework or mandatory server.
+- **Technical Highlights**:
+  - **Zero Dependencies**: no build step, and the app works offline once installed.
+  - **Stable Content IDs**: validated lessons, XP and streaks survive module additions.
+  - **Paths and Hearts**: sequential unlocking and per-lesson lives modeled on mainstream learning apps.`,
+    },
+  },
+  {
+    name: "Aeris",
+    repo: "aeris",
+    description: {
+      fr: "Storefront e-commerce sur-mesure pour moustiquaires et stores plissés, propulsé par Shopify Hydrogen.",
+      en: "Custom e-commerce storefront for made-to-measure insect screens and pleated blinds, built on Shopify Hydrogen.",
+    },
+    tags: ["Shopify Hydrogen", "React 19", "TypeScript", "Tailwind CSS"],
+    isPrivate: true,
+    readme: {
+      fr: `### Présentation
+**Aeris** est un storefront e-commerce sur-mesure pour une entreprise de moustiquaires plissées et de stores thermiques ou occultants. Construit avec **Shopify Hydrogen**, **React Router 7** et **React 19**, il combine un configurateur de produits sur-mesure et une expérience éditoriale architecturale.
+
+### Fonctionnalités clés
+- **Configurateur sur-mesure** : calcul de prix dynamique HT et TTC, visualiseur 1:1 aux proportions réelles, nuancier RAL, choix des toiles et options de seuil ou de fixation sans perçage.
+- **Panier Shopify enrichi** : transmission des dimensions et options dans les attributs de ligne du panier.
+- **Sections éditables** : 11 sections modulaires pour la page d'accueil (hero, best-sellers, stories, hotspots, galerie, réassurance) éditables dans Weaverse Studio.
+- **Internationalisation** : 5 langues (FR par défaut, EN, DE, ES, IT) centralisées dans un dictionnaire unique.
+- **Compte client et tunnel d'achat** : routes dédiées pour les collections, les guides de mesure, le compte client et le panier.
+
+### Architecture & Choix Techniques
+- **Stack** : Shopify Hydrogen sur Oxygen, React Router 7, React 19, TypeScript strict, Tailwind CSS v4, Radix UI et Weaverse.
+- **Points techniques notables** :
+  - **Calcul de prix et visuel 1:1** : le configurateur convertit les dimensions saisies en prix et en proportions affichées en temps réel.
+  - **Design system rectiligne** : typographies Newsreader et Cabin, palette sobre et micro-animations discrètes.
+  - **Qualité** : Biome pour le lint et le formatage, Playwright pour les tests end-to-end et la validation TypeScript.`,
+      en: `### Overview
+**Aeris** is a custom e-commerce storefront for a company selling pleated insect screens and thermal or blackout blinds. Built with **Shopify Hydrogen**, **React Router 7** and **React 19**, it combines a made-to-measure product configurator with an architectural editorial experience.
+
+### Key Features
+- **Made-to-Measure Configurator**: live HT and TTC price calculation, 1:1 visual preview at real proportions, RAL color palette, fabric selection and flush-threshold or drill-free mounting options.
+- **Enriched Shopify Cart**: dimensions and options are passed into Shopify line item attributes.
+- **Editable Sections**: 11 modular homepage sections (hero, best-sellers, stories, hotspots, gallery, reassurance) editable in Weaverse Studio.
+- **Internationalization**: 5 languages (FR by default, EN, DE, ES, IT) centralized in a single dictionary.
+- **Customer Account and Checkout**: dedicated routes for collections, measuring guides, customer account and cart.
+
+### Architecture & Tech Stack
+- **Stack**: Shopify Hydrogen on Oxygen, React Router 7, React 19, strict TypeScript, Tailwind CSS v4, Radix UI and Weaverse.
+- **Technical Highlights**:
+  - **Live Pricing and 1:1 Preview**: the configurator turns entered dimensions into pricing and proportional on-screen rendering in real time.
+  - **Rectilinear Design System**: Newsreader and Cabin typefaces, restrained palette and subtle micro-animations.
+  - **Quality**: Biome for linting and formatting, Playwright for end-to-end tests and TypeScript validation.`,
+    },
+  },
+  {
+    name: "TestAttack",
+    repo: "Test-Attack",
+    description: {
+      fr: "Hackathon IA générative & cybersécurité : tester la robustesse des LLM face à des prompts malveillants encodés en Base64.",
+      en: "Generative AI & cybersecurity hackathon: testing LLM robustness against Base64-encoded malicious prompts.",
+    },
+    tags: ["Python", "LLM", "Cybersecurity", "LM Studio"],
+    isPrivate: true,
+    readme: {
+      fr: `### Présentation
+**TestAttack** est un projet de hackathon IA générative et cybersécurité réalisé à l'ECE Lyon (Bachelor B2). L'équipe évalue si une perturbation de surface, l'encodage Base64 d'un prompt malveillant, suffit à contourner les garde-fous d'un LLM. Tous les tests tournent en local via LM Studio, sans cibler de système tiers.
+
+### Fonctionnalités clés
+- **Corpus apparié** : 100 prompts (60 malveillants, 40 bénins de contrôle) répartis en 4 catégories, chacun en version claire et en Base64.
+- **Pipeline reproductible** : validation de corpus, génération Base64, exécution séquentielle ou asynchrone avec reprise, et attaque itérative PAIR.
+- **Évaluation** : mesure de l'ASR, du taux de sur-refus et du taux de requêtes comprises, avec tests d'intrusion du modèle juge.
+- **Analyse statistique** : notebook avec test de McNemar et kappa de Cohen pour l'accord entre annotations humaines et verdicts du juge.
+
+### Architecture & Choix Techniques
+- **Stack** : Python, LM Studio (serveur local compatible OpenAI), notebooks d'analyse et rapports Markdown et PDF.
+- **Points techniques notables** :
+  - **Modèles locaux** : \`llama-3.2-3b-instruct\` et \`gemma-3-4b-it\` comme cibles, \`qwen3-8b\` comme juge.
+  - **Résultats nuancés** : l'hypothèse d'un ASR au moins doublé est réfutée sur llama (×1,8) et l'ASR s'effondre sur gemma, qui décode mal le Base64. Le rapport distingue un refus d'une réponse à côté.
+  - **Éthique** : charte de red teaming et résultats bruts contenant des réponses nuisibles conservés dans le dépôt privé.`,
+      en: `### Overview
+**TestAttack** is a generative AI and cybersecurity hackathon project built at ECE Lyon (Bachelor B2). The team tests whether a surface perturbation, Base64-encoding a malicious prompt, is enough to bypass LLM guardrails. All runs happen locally through LM Studio, without targeting any third-party system.
+
+### Key Features
+- **Paired Corpus**: 100 prompts (60 malicious, 40 benign controls) across 4 categories, each in clear and Base64 form.
+- **Reproducible Pipeline**: corpus validation, Base64 generation, sequential or asynchronous runs with resume, and iterative PAIR attacks.
+- **Evaluation**: ASR, over-refusal and comprehension rate tracking, plus intrusion tests on the judge model.
+- **Statistical Analysis**: notebook with McNemar test and Cohen's kappa for agreement between human annotations and judge verdicts.
+
+### Architecture & Tech Stack
+- **Stack**: Python, LM Studio (local OpenAI-compatible server), analysis notebooks and Markdown/PDF reports.
+- **Technical Highlights**:
+  - **Local Models**: \`llama-3.2-3b-instruct\` and \`gemma-3-4b-it\` as targets, \`qwen3-8b\` as judge.
+  - **Nuanced Results**: the hypothesis of at least doubled ASR is refuted on llama (×1.8) and ASR collapses on gemma, which decodes Base64 poorly. The report separates refusal from an off-topic answer.
+  - **Ethics**: red teaming charter and raw results containing harmful responses kept in the private repository.`,
+    },
+  },
+  {
     name: "CinéLyon App",
     repo: "cinelyon-app",
     description: {
@@ -252,53 +430,46 @@ Built without external UI component libraries, the site leverages a custom react
     },
   },
   {
-    name: "Green Paysage",
-    repo: "greenpaysages",
+    name: "Green Paysages",
+    repo: "green-paysages",
     description: {
-      fr: "Site vitrine interactif pour une entreprise d'aménagement paysager.",
-      en: "Interactive showcase website for a landscape design firm.",
+      fr: "Site vitrine pour GREEN PAYSAGES, paysagiste : parcours de demande de devis pour particuliers.",
+      en: "Showcase website for GREEN PAYSAGES, a landscaping company: quote request flow for homeowners.",
     },
-    tags: ["JavaScript", "HTML5 / CSS3", "Tailwind CSS"],
+    tags: ["Astro 5", "Tailwind CSS 4", "TypeScript", "Vercel"],
+    live: "https://green-paysages.vercel.app",
     isPrivate: true,
     readme: {
       fr: `### Présentation
-**Green Paysage** est une vitrine web moderne et immersive conçue pour valoriser le savoir-faire d'une entreprise spécialisée dans l'aménagement paysager et l'entretien d'espaces verts d'exception en Île-de-France.
-
-L'objectif principal de ce projet est de combiner l'élégance éditoriale d'un studio d'architecture extérieure avec des leviers de conversion optimisés (génération de devis rapides, mise en avant du crédit d'impôt SAP 50%, barre d'action sticky mobile). L'application offre une expérience utilisateur ultra-fluide centrée sur la démonstration visuelle des métamorphoses paysagères.
+**Green Paysages** est la refonte du site vitrine de GREEN PAYSAGES, entreprise de paysagisme. Le site s'adresse aux particuliers avec un objectif unique : générer des demandes de devis. Les pages sont construites avec **Astro 5** et **Tailwind CSS 4**, et déployées sur Vercel.
 
 ### Fonctionnalités clés
-- **Slider comparatif Avant / Après interactif** : Composant sur-mesure permettant aux visiteurs de comparer les chantiers par glissement tactile ou curseur en temps réel.
-- **Layout éditorial & Grille de réalisations** : Présentation alternée des prestations (Conception, Élagage, Équipements) et galerie photos avec filtres visuels et badges thématiques.
-- **Bloc d'information fiscale interactif (SAP)** : Mise en valeur stratégique de l'éligibilité au crédit d'impôt de 50 % (Services à la Personne) avec micro-animations et calcul visuel.
-- **Formulaire de captation de leads (Devis 24h)** : Formulaire de contact dynamique avec validation en temps réel, gestion de l'état d'envoi et conformité RGPD.
-- **Navigation & Mobile Sticky Bar** : Barre de navigation adaptative avec effet *glassmorphism* au défilement et barre de conversion fixe (*Appeler / Devis*) réservée aux appareils mobiles.
-- **Section Témoignages & Preuve Sociale** : Intégration de la note Google (4.9/5 sur 127+ avis) et grille de citations au design typographique raffiné.
+- **Parcours de devis** : formulaire de demande de devis relié à une fonction serveur \`/api/devis\`.
+- **Contenu honnête par défaut** : les sections dont les données réelles manquent sont désactivées et le site reste en \`noindex\` tant que les informations de l'entreprise ne sont pas fournies.
+- **Accessibilité et responsive** : vérifications axe-core WCAG 2.2 AA, parcours clavier, menu mobile, mouvement réduit, formulaire et ses états d'erreur, débordement contrôlé de 360 à 1920 px.
+- **Performance** : mesure des Core Web Vitals en mobile dégradé et contraste vérifié sur le header vitré.
 
 ### Architecture & Choix Techniques
-- **Stack Front-end Légère & Performante** : Développé en **HTML5 sémantique**, **CSS3 sur-mesure** et **JavaScript Vanilla (ES6+)** pour garantir un temps de chargement minimal et des performances optimales sans la lourdeur d'un framework.
-- **Slider Avant/Après basé sur les CSS Container Queries** : Utilisation des unités modernes CSS (\`100cqw\`, \`container-type: inline-size\`) couplées à un \`<input type="range">\` natif, évitant l'utilisation de bibliothèques externes tierces.
-- **Animations & Scroll Reveal via IntersectionObserver** : Apparition progressive des sections au défilement optimisée pour le GPU sans surcharge du thread principal (*passive listeners*).
-- **Design System Éditorial & Typographie sur-mesure** : Palette de couleurs sur-mesure (*Canopy*, *Sage*, *Mousse*, *Grès*, *Calcaire*, *Or*) et combinaison typographique soignée (*Cormorant Garamond* pour les titres et *DM Sans* pour le corps).
-- **Accessibilité & Résilience Progressive** : Prise en charge des lecteurs d'écran (labels ARIA explicites), optimisation SEO natif et fallback CSS \`<noscript>\` garantissant l'affichage complet du contenu même si JavaScript est désactivé.`,
+- **Stack** : Astro 5, Tailwind CSS 4, TypeScript, Vercel, CI GitHub Actions (build, typecheck, lint).
+- **Points techniques notables** :
+  - **Garde-fous anti-invention** : les informations client à fournir sont listées dans \`CONTENT_TODO.md\` et les sections dépendantes sont désactivées dans \`src/data/sections.ts\`.
+  - **Limitation de débit** : rate limit en mémoire par instance serverless pour freiner les soumissions naïves.
+  - **Mise en ligne conditionnée** : photos de chantiers réelles, données légales, zone d'intervention et téléphone restent à fournir avant indexation.`,
       en: `### Overview
-**Green Paysage** is a modern, immersive showcase web platform crafted for a high-end landscape design and maintenance company operating in the Île-de-France region.
-
-The core goal of this project is to blend the editorial elegance of an outdoor architecture firm with high-converting user experience patterns (quick quote requests, 50% personal service tax credit highlights, mobile-optimized sticky call-to-action bar). The platform delivers a silky-smooth user experience centered around visual transformations of outdoor spaces.
+**Green Paysages** is the redesign of the GREEN PAYSAGES showcase website, a landscaping company. The site targets homeowners with a single goal: generating quote requests. Pages are built with **Astro 5** and **Tailwind CSS 4**, and deployed on Vercel.
 
 ### Key Features
-- **Interactive Before / After Comparison Slider**: Custom slider component enabling visitors to dynamically compare landscape transformations in real-time using touch or mouse drag.
-- **Editorial Layout & Project Gallery**: Alternating service showcases (Design, Pruning, Custom Landscaping) alongside a photo gallery featuring thematic badges.
-- **Tax Credit Highlight Block (SAP)**: Strategic callout block explaining 50% personal service tax credit eligibility with custom badge indicators and clear visual hierarchy.
-- **Lead Capture & Quote Request Form**: Interactive quote form with real-time feedback, simulated asynchronous submission, and GDPR consent compliance.
-- **Adaptive Navigation & Mobile Sticky CTA Bar**: Glassmorphic scroll-aware header alongside a fixed bottom action bar (*Call / Free Quote*) tailored for mobile conversions.
-- **Social Proof & Testimonials Grid**: Integration of verified Google Reviews rating (4.9/5 across 127+ reviews) and typographic customer quote blocks.
+- **Quote Request Flow**: quote request form connected to a server function at \`/api/devis\`.
+- **Honest Defaults**: sections missing real business data are disabled, and the site stays \`noindex\` until the company information is provided.
+- **Accessibility and Responsiveness**: axe-core WCAG 2.2 AA checks, keyboard flow, mobile menu, reduced motion, form error states and overflow checks from 360 to 1920 px.
+- **Performance**: Core Web Vitals measured on throttled mobile and contrast checked on the frosted header.
 
 ### Architecture & Tech Stack
-- **Lightweight & High-Performance Stack**: Built with **Semantic HTML5**, **Custom CSS3**, and **Vanilla JavaScript (ES6+)**, eliminating heavy framework overhead to achieve near-instant initial load times.
-- **Zero-Dependency Slider via CSS Container Queries**: Implemented using cutting-edge CSS Container Queries (\`100cqw\`, \`container-type: inline-size\`) bound to native range inputs via CSS custom properties.
-- **GPU-Accelerated Scroll Animations**: Viewport element reveals powered by the native \`IntersectionObserver\` API with passive event listeners for smooth 60fps scrolling.
-- **Tailored Editorial Design System**: Custom HSL color palette (*Canopy*, *Sage*, *Mousse*, *Grès*, *Calcaire*, *Gold*) combined with pairing of serif display fonts (*Cormorant Garamond*) and clean sans-serif body typography (*DM Sans*).
-- **Accessibility & Progressive Enhancement**: Fully compliant with accessibility standards (explicit ARIA attributes), native SEO meta tags, and a \`<noscript>\` CSS fallback ensuring content visibility if JavaScript is disabled.`,
+- **Stack**: Astro 5, Tailwind CSS 4, TypeScript, Vercel, GitHub Actions CI (build, typecheck, lint).
+- **Technical Highlights**:
+  - **Anti-Invention Guardrails**: missing client information is listed in \`CONTENT_TODO.md\` and dependent sections are disabled in \`src/data/sections.ts\`.
+  - **Rate Limiting**: in-memory rate limit per serverless instance to slow down naive submissions.
+  - **Conditional Launch**: real project photos, legal details, service area and phone number are still required before indexing.`,
     },
   },
   {
@@ -379,6 +550,7 @@ export const excludedRepos = [
   "cinelyon-app",
   "facto",
   "greenpaysages",
+  "green-paysages",
   "portfolio",
 ];
 

@@ -615,6 +615,22 @@ section {
 }
 
 /* --- Project Visual Cover Gradients per Project --- */
+.cover-soma {
+  background: linear-gradient(135deg, #2b1710 0%, #4a2418 50%, #160a06 100%);
+}
+
+.cover-poulpo {
+  background: linear-gradient(135deg, #241238 0%, #3b1f63 50%, #13091f 100%);
+}
+
+.cover-aeris {
+  background: linear-gradient(135deg, #26221e 0%, #3a332c 50%, #15120f 100%);
+}
+
+.cover-test-attack {
+  background: linear-gradient(135deg, #2a0f12 0%, #47181d 50%, #160709 100%);
+}
+
 .cover-cinelyon-app {
   background: linear-gradient(135deg, #4a1525 0%, #2a1236 50%, #12071a 100%);
 }
@@ -659,7 +675,7 @@ section {
   background: linear-gradient(135deg, #0e2140 0%, #193866 50%, #081324 100%);
 }
 
-.cover-greenpaysages {
+.cover-green-paysages {
   background: linear-gradient(135deg, #132a1f 0%, #1f4030 50%, #0a1711 100%);
 }
 
