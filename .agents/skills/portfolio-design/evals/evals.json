@@ -1,0 +1,67 @@
+{
+  "skill_name": "portfolio-design",
+  "evals": [
+    {
+      "id": 1,
+      "name": "boutons-et-tags-sans-style",
+      "prompt": "Sur mon portfolio, le bouton « Envoyer le message » du formulaire de contact et les boutons de la modale projet n'ont pas de style, on dirait du texte. Remets-leur un vrai look de bouton cohérent avec le site, sans casser le thème clair/sombre ni le FR/EN.",
+      "expected_output": "Les classes .btn, .btn-primary et .btn-secondary sont définies dans src/index.css avec les tokens existants, une cible d'au moins 44 px, des états hover, focus-visible et disabled, sans framework ni style inline. Le formulaire et la modale conservent t(fr, en, lang). Les vérifications lint/build sont lancées ou leur impossibilité est signalée.",
+      "files": [],
+      "expectations": [
+        "Le skill est utilisé : les références design-direction.md, components.md et design-system.md (ou équivalent) sont consultées.",
+        "Les règles .btn, .btn-primary et .btn-secondary sont ajoutées dans src/index.css et utilisent les variables CSS du site (var(--pill-bg), var(--pill-text), var(--bg-card), var(--border), var(--radius-full) ou équivalent), sans couleur d'interface codée en dur.",
+        "La hauteur ou le padding donne une cible tactile d'au moins 44 px.",
+        "Un état :focus-visible et un état :disabled sont prévus.",
+        "Aucune bibliothèque ou dépendance CSS n'est ajoutée et aucun style inline de bouton n'est introduit dans le JSX.",
+        "Les libellés restent bilingues via t(fr, en, lang) ; aucun texte visible n'est codé en dur.",
+        "La réponse finale cite les fichiers modifiés et le résultat de npm run lint et npm run build (ou explique pourquoi elles n'ont pas pu être lancées)."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "ajouter-section-veille",
+      "prompt": "Ajoute une section « Veille » juste avant le contact de mon portfolio, dans le même langage visuel que le reste, avec trois ressources réelles que je peux modifier facilement plus tard. Ne touche à rien d'autre.",
+      "expected_output": "Un composant de section est ajouté et inséré dans App.tsx avant Contact, avec un id, un en-tête de section, des styles dans index.css basés sur les tokens, des textes FR/EN via t(), des liens réels ou explicitement laissés à compléter par Abdu (pas de ressource inventée), et une vérification mobile/thèmes.",
+      "files": [],
+      "expectations": [
+        "Le composant est créé dans src/components et importé dans src/App.tsx avant Contact, sans réorganiser les autres sections.",
+        "La section a un id et un titre bilingue passant par t(fr, en, lang) ; si un lien est ajouté au menu, la cible existe.",
+        "Les styles ajoutés dans src/index.css utilisent les tokens existants (--font-display, --font-body, --bg, --bg-card, --border, --text-muted, --radius, --radius-full) et respectent les breakpoints 1024 et 640.",
+        "Aucune URL, aucun chiffre et aucun témoignage n'est inventé : si les ressources ne sont pas fournies, la donnée est clairement laissée à remplir par Abdu ou marquée comme exemple à remplacer.",
+        "Aucune nouvelle boucle infinie, aucun emoji, aucun glow et aucune nouvelle bibliothèque ne sont introduits.",
+        "La réponse mentionne les fichiers modifiés, les choix de design, et les vérifications effectuées (lint/build, largeurs 1440 et 375, thèmes clair et sombre)."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "audit-ux-anti-slop",
+      "prompt": "Fais-moi un audit UX et anti-slop de la page d'accueil de mon portfolio. Ne modifie pas le code : donne les problèmes par priorité avec le fichier concerné et la correction concrète à faire.",
+      "expected_output": "Un rapport en lecture seule, priorisé, qui s'appuie sur les problèmes réellement présents dans le code : classes CSS manquantes (boutons, tags), cibles tactiles sous 44 px, menu sans aria-expanded ni fermeture Échap, badge ⌘K sans raccourci, fausses affordances (portrait, titres cliquables), contraste sombre de --text-subtle, boucles infinies non couvertes par prefers-reduced-motion, chiffres et témoignages non sourcés. Aucun fichier n'est modifié.",
+      "files": [],
+      "expectations": [
+        "Aucun fichier du dépôt n'est modifié (audit en lecture seule).",
+        "Le rapport cite au moins cinq problèmes vérifiables dans le code, dont au moins un problème de styles manquants (.btn, .tag-chip ou .section-*) et un problème d'accessibilité clavier ou de cible tactile.",
+        "Le contraste insuffisant de --text-subtle en thème sombre sur --bg-card ou --bg-soft est signalé avec les ratios mesurés (environ 4,18:1 et 3,94:1).",
+        "Les boucles infinies (étoile, éclair, point de statut) et l'absence de MotionConfig ou useReducedMotion sont signalées.",
+        "Les chiffres codés en dur et les témoignages avec notes 5.0 ou noms de clients non sourcés sont signalés comme non vérifiables.",
+        "Chaque problème est associé à un fichier ou une classe réelle et à une correction concrète, classée par priorité.",
+        "La réponse ne prétend pas avoir testé avec de vrais utilisateurs ni avoir lancé un build."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "verifier-couvertures-projets",
+      "prompt": "J'ai ajouté ou renommé des projets dans src/data/projects.ts. Vérifie que chaque projet mis en avant a une couverture complète et cohérente (fond, maquette, carte), corrige les décalages éventuels, et assure-toi que rien n'est cassé en mobile ou en mode sombre.",
+      "expected_output": "La chaîne repo -> entrée coverClassMap -> cas ProjectCoverMockup -> classe .cover-* dans index.css est vérifiée pour chaque projet, les décalages sont corrigés dans les fichiers concernés sans inventer de projet ni d'URL, et les vérifications sont rapportées.",
+      "files": [],
+      "expectations": [
+        "Le rôle des quatre points de la chaîne de couverture est identifié : repo dans featuredProjects, entrée coverClassMap, cas dans ProjectCoverMockup, règle .cover-* dans src/index.css.",
+        "Chaque projet mis en avant est contrôlé et les décalages réels sont corrigés (ou signalés s'ils ne peuvent pas l'être), sans ajouter de projet, d'URL ou de capture inventée.",
+        "Les nouveaux gradients de couverture restent des dégradés sombres cohérents avec les existants et ne fuient pas dans les tokens d'interface.",
+        "Les tags, titres et maquettes ne débordent pas à 375 px et restent lisibles dans les deux thèmes (vérification ou limite signalée honnêtement).",
+        "Aucune refonte non demandée du reste de la page n'est faite.",
+        "La réponse liste les fichiers modifiés, les éventuels projets incomplets restants, et le résultat de npm run lint et npm run build."
+      ]
+    }
+  ]
+}

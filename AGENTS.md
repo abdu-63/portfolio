@@ -12,7 +12,7 @@ Site portfolio personnel monopage (SPA) pour **Abdu**, inspiré par les standard
 
 ---
 
-## Compétences Locales Actives (`./skills/`)
+## Compétences Locales Actives (`.agents/skills/`)
 
 | Compétence | Source | Moment d'invocation | Objectif |
 | :--- | :--- | :--- | :--- |
@@ -36,13 +36,14 @@ Site portfolio personnel monopage (SPA) pour **Abdu**, inspiré par les standard
 | `frontend-a11y` | Global / ECC (`~/.agents/skills`) | Accessibilité & conformité WCAG | Pratiques d'accessibilité ARIA, navigation au clavier et support des lecteurs d'écran. |
 | `security-review` | Global / ECC (`~/.agents/skills`) | Sécurité & intégrité du code | Audit de sécurité des dépendances, politique CSP pour GitHub Pages et bonnes pratiques. |
 | `agent-reach` | Global (`.agents`) / Antigravity | Recherche web, veille & contenu en ligne | Recherche et extraction d'informations multi-plateformes (Web via Jina/Exa, GitHub, etc.) sans inventer de scraper. |
+| `portfolio-design` | Locale (`.agents/skills/portfolio-design/`) | Toute création, modification, refonte ou revue d'interface du portfolio | Direction visuelle éditoriale (papier/obsidienne), tokens, composants, UX connue, mouvement et checklists de vérification ; planche de référence dans `runs/2026-12-20-portfolio-design-reference/`. |
 | `antislop` (`antislop-*`) | Locale (`.agents/skills/`) & Globale | Conception/retouche UI, copywriting, a11y, responsive, commentaires | Filtre anti-slop IA obligatoire (38 règles R-01 à R-38, Liveliness Toolkit, Delivery Gate PASS/FAIL) + sous-skills (`antislop-ui`, `antislop-copywriting`, `antislop-human`, `antislop-layoutmobile`, `antislop-code`). |
 
 ---
 
 ## Règles d'Exécution
 
-1. **Priorité locale :** Tu dois systématiquement consulter et exécuter les instructions présentes dans `./skills/<nom-du-skill>/SKILL.md` pour chaque phase correspondante (spécification, TDD, reproduction de bug, revue, ergonomie, animation).
+1. **Priorité locale :** Tu dois systématiquement consulter et exécuter les instructions présentes dans `.agents/skills/<nom-du-skill>/SKILL.md` pour chaque phase correspondante (spécification, TDD, reproduction de bug, revue, ergonomie, animation).
 2. **Pas de dérive globale :** N'utilise aucune directive liée à des domaines non présents dans ce dossier local (ex. exclure strictement tout outillage Roblox, Shopify/Weaverse ou backend lourd).
 3. **Bilinguisme strict :** Tous les textes de l'interface doivent utiliser le helper `t(fr, en, lang)` (`src/i18n.tsx`). Ne jamais coder de texte en dur dans le JSX.
 4. **Theming via variables CSS :** Toutes les couleurs doivent provenir des custom properties définies dans `src/index.css` (`:root` et `:root[data-theme="dark"]`).

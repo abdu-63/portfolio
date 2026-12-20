@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdu · Portfolio · Référence de direction</title>
+<style>
+@font-face { font-family: 'Clash Display'; src: url('./assets/ClashDisplay-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Clash Display'; src: url('./assets/ClashDisplay-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Clash Display'; src: url('./assets/ClashDisplay-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Clash Display'; src: url('./assets/ClashDisplay-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('./assets/Inter-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('./assets/Inter-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('./assets/Inter-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('./assets/Inter-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  --paper: #f4f2ec;
+  --paper-deep: #eae6dc;
+  --ink: #14120e;
+  --ink-soft: #45423b;
+  --muted: #5f5b52;
+  --faint: #6c675d;
+  --line: #d8d4c9;
+  --line-strong: #c2bdb0;
+  --signal: #a52a1f;
+}
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+.page { max-width: 1120px; margin: 0 auto; padding: 56px 32px 88px; }
+.topline { font-size: 12.5px; color: var(--muted); font-weight: 500; letter-spacing: 0.01em; }
+h1 { font-family: 'Clash Display', 'Inter', sans-serif; font-weight: 600; font-size: clamp(38px, 5.6vw, 60px); line-height: 0.98; letter-spacing: -0.035em; margin: 18px 0 18px; max-width: 880px; }
+.lede { font-size: 17px; line-height: 1.55; color: var(--ink-soft); max-width: 740px; margin: 0; }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+.meta-row b { color: var(--ink); font-weight: 600; }
+nav.toc { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; font-size: 13.5px; }
+nav.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; }
+nav.toc a:hover { border-color: var(--ink); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
+
+.principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 44px; margin: 44px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.principles li { padding: 20px 0 22px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 26px 1fr; gap: 8px; }
+.principles .num { font-size: 11px; color: var(--faint); padding-top: 3px; font-weight: 600; }
+.principles h2 { font-family: 'Clash Display', 'Inter', sans-serif; margin: 0 0 4px; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+.principles p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+
+.block { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 36px; display: grid; grid-template-columns: minmax(240px, 0.78fr) minmax(0, 1.4fr); gap: 46px; align-items: start; scroll-margin-top: 24px; }
+.copy .index { font-size: 11.5px; color: var(--faint); font-weight: 600; letter-spacing: 0.02em; }
+.copy h2 { font-family: 'Clash Display', 'Inter', sans-serif; font-weight: 600; font-size: clamp(25px, 2.8vw, 32px); line-height: 1.05; letter-spacing: -0.025em; margin: 8px 0 12px; }
+.copy p { font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); margin: 0 0 14px; }
+.copy ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.copy li { position: relative; padding-left: 15px; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); }
+.copy li::before { content: ''; position: absolute; left: 0; top: 8px; width: 4px; height: 4px; border-radius: 50%; background: var(--faint); }
+.copy code, .type-sample code, .footer code, table code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; color: var(--ink-soft); background: var(--paper-deep); padding: 1px 5px; border-radius: 4px; }
+
+.type-sample { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: start; }
+.type-label { display: block; font-size: 11.5px; color: var(--faint); margin-bottom: 10px; font-weight: 500; }
+.display-sample { font-family: 'Clash Display', sans-serif; font-weight: 700; font-size: clamp(30px, 3.8vw, 44px); line-height: 0.9; letter-spacing: -0.04em; text-transform: uppercase; }
+.body-sample { font-size: 15px; line-height: 1.6; color: var(--ink-soft); margin: 0 0 12px; }
+.body-meta { font-size: 12.5px; color: var(--muted); }
+.body-meta b { color: var(--ink); font-weight: 600; }
+
+.token-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.panel { border: 1px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden; }
+.panel-head { padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; }
+.swatches { list-style: none; margin: 0; padding: 6px 14px 12px; display: grid; gap: 0; }
+.swatches li { display: grid; grid-template-columns: 18px 1fr auto; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid #efebe2; font-size: 12px; color: var(--ink-soft); }
+.swatches li:last-child { border-bottom: none; }
+.sw { width: 18px; height: 18px; border-radius: 5px; border: 1px solid rgba(0,0,0,0.16); display: block; }
+.swatches code { background: transparent; padding: 0; font-size: 11.5px; color: var(--muted); }
+.token-notes { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+.token-notes li { display: grid; grid-template-columns: 128px 1fr; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.token-notes b { font-weight: 600; color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
+
+.frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+.frame-wrap { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.frame-cap { font-size: 12px; color: var(--muted); font-weight: 500; }
+.mock-browser { container-type: inline-size; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-strong); background: #fff; box-shadow: 0 1px 2px rgba(20, 18, 14, 0.05), 0 18px 36px -24px rgba(20, 18, 14, 0.35); min-width: 0; }
+.browser-chrome { height: 26px; display: flex; align-items: center; gap: 5px; padding: 0 10px; background: #ebe6db; border-bottom: 1px solid rgba(0, 0, 0, 0.07); }
+.cd { width: 6px; height: 6px; border-radius: 50%; background: #c4beb0; flex: 0 0 auto; }
+.chrome-url { margin-left: 8px; height: 15px; line-height: 15px; padding: 0 8px; border-radius: 5px; background: rgba(255, 255, 255, 0.72); color: #7c766b; font: 500 8px/15px 'Inter', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 72%; }
+
+/* Mini-site tokens reprises de src/index.css */
+.site { position: relative; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; }
+.site::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: url('../../public/grain.png'); opacity: 0.04; z-index: 6; }
+.site.light { --bg: #f5f2eb; --bg-card: #ffffff; --bg-card-hover: #ece8df; --bg-soft: #eae5da; --text: #000000; --text-muted: #444444; --text-subtle: #666666; --border: rgba(0, 0, 0, 0.1); --border-strong: rgba(0, 0, 0, 0.22); --accent: #000000; --pill-bg: #111111; --pill-text: #ffffff; --tag-bg: #e6e1d5; --tag-text: #111111; --shadow: 0 12px 36px -6px rgba(0, 0, 0, 0.06); --shadow-hover: 0 24px 48px -10px rgba(0, 0, 0, 0.12); }
+.site.dark { --bg: #0a0a0c; --bg-card: #141418; --bg-card-hover: #1f1f26; --bg-soft: #1a1a20; --text: #ffffff; --text-muted: #9999a6; --text-subtle: #777788; --border: rgba(255, 255, 255, 0.1); --border-strong: rgba(255, 255, 255, 0.22); --accent: #ffffff; --pill-bg: #1c1c22; --pill-text: #ffffff; --tag-bg: #22222c; --tag-text: #ffffff; --shadow: 0 12px 36px -6px rgba(0, 0, 0, 0.5); --shadow-hover: 0 24px 48px -10px rgba(0, 0, 0, 0.7); }
+
+.m-nav { position: absolute; top: clamp(7px, 2cqw, 12px); left: 50%; transform: translateX(-50%); z-index: 4; display: flex; align-items: center; gap: clamp(8px, 2.6cqw, 14px); height: clamp(22px, 5.2cqw, 30px); padding: 0 5px 0 11px; border-radius: 999px; background: var(--pill-bg); color: var(--pill-text); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25); }
+.m-brand { font-family: 'Clash Display', sans-serif; font-weight: 700; font-size: clamp(9px, 1.7cqw, 11.5px); letter-spacing: -0.02em; }
+.m-dots { width: clamp(16px, 3.4cqw, 22px); height: clamp(16px, 3.4cqw, 22px); border-radius: 7px; background: rgba(255, 255, 255, 0.14); display: flex; align-items: center; justify-content: center; font-size: clamp(7px, 1.5cqw, 9px); letter-spacing: 1px; font-weight: 700; line-height: 1; }
+
+.m-hero { position: relative; padding: clamp(32px, 10cqw, 62px) 4cqw 3.4cqw; display: flex; flex-direction: column; align-items: center; }
+.m-stage { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; }
+.m-hero-title { font-family: 'Clash Display', sans-serif; font-weight: 700; font-size: clamp(28px, 8.6cqw, 54px); line-height: 0.86; letter-spacing: -0.04em; text-transform: uppercase; margin: 0; text-align: center; color: var(--text); }
+.m-hero-title span { display: block; white-space: nowrap; }
+.m-star { position: absolute; top: -1.8cqw; left: 0; width: clamp(20px, 4.6cqw, 34px); height: auto; z-index: 2; }
+.m-bolt { position: absolute; bottom: 0.6cqw; right: 1%; width: clamp(20px, 4.6cqw, 34px); height: auto; z-index: 2; }
+.m-portrait { width: clamp(64px, 14.5cqw, 104px); aspect-ratio: 5 / 6; margin: clamp(-22px, -3.6cqw, -14px) auto 0; border-radius: clamp(10px, 1.8cqw, 16px); border: clamp(2px, 0.45cqw, 3.5px) solid var(--bg); overflow: hidden; background: #000; box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25); position: relative; z-index: 3; }
+.m-portrait img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.15); display: block; }
+.m-hero-bar { display: flex; justify-content: space-between; align-items: flex-end; width: 100%; padding: 0 1.4cqw; margin-top: clamp(14px, 3.2cqw, 24px); }
+.m-copy { font-family: 'Clash Display', sans-serif; font-weight: 600; font-size: clamp(16px, 3.6cqw, 26px); letter-spacing: -0.03em; line-height: 1; }
+.m-tag { font-family: 'Clash Display', sans-serif; font-weight: 600; font-size: clamp(6.4px, 1.15cqw, 8.5px); letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); }
+
+.m-hey { border-top: 1px solid var(--border); margin: 0 4cqw; padding: clamp(16px, 3.6cqw, 26px) 0 clamp(18px, 4cqw, 28px); }
+.m-h2 { font-family: 'Clash Display', sans-serif; font-weight: 600; font-size: clamp(19px, 4.2cqw, 30px); line-height: 1.04; letter-spacing: -0.03em; margin: 0 0 clamp(10px, 2.4cqw, 18px); }
+.m-hey-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 3.6cqw, 26px); text-align: left; }
+.m-hey-bold { font-size: clamp(8.6px, 1.8cqw, 12px); font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; margin: 0; }
+.m-body { font-size: clamp(8.4px, 1.55cqw, 10.2px); line-height: 1.6; color: var(--text-muted); margin: 0 0 clamp(8px, 1.8cqw, 13px); }
+.m-cta { display: inline-flex; align-items: center; gap: 4px; font-size: clamp(8px, 1.35cqw, 9.5px); font-weight: 600; padding: clamp(4px, 0.9cqw, 6px) clamp(8px, 1.8cqw, 12px); border-radius: 999px; background: var(--bg-card); border: 1px solid var(--border); box-shadow: var(--shadow); }
+
+.m-pad { padding: clamp(16px, 3.8cqw, 26px) 4cqw clamp(18px, 4.2cqw, 30px); }
+.m-sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: clamp(10px, 2.4cqw, 18px); }
+.m-sec-head .m-h2 { margin: 0; font-size: clamp(18px, 3.8cqw, 27px); }
+.m-link { font-size: clamp(7.6px, 1.3cqw, 9.5px); font-weight: 600; padding: clamp(4px, 0.8cqw, 6px) clamp(8px, 1.7cqw, 12px); border-radius: 999px; border: 1px solid var(--border); background: var(--bg-card); white-space: nowrap; }
+.m-proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 2.6cqw, 18px); }
+.m-proj { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.m-cover { position: relative; height: clamp(92px, 21cqw, 142px); border-radius: clamp(12px, 2.2cqw, 18px); border: 1px solid var(--border-strong); box-shadow: var(--shadow); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.m-cover.cover-soma { background: linear-gradient(135deg, #2b1710 0%, #4a2418 50%, #160a06 100%); }
+.m-cover.cover-poulpo { background: linear-gradient(135deg, #241238 0%, #3b1f63 50%, #13091f 100%); }
+.m-cover-inner { position: absolute; inset: 0; padding: clamp(8px, 1.8cqw, 12px); display: flex; flex-direction: column; justify-content: flex-end; z-index: 2; }
+.m-cover-tags { display: flex; gap: 3px; flex-wrap: wrap; }
+.m-tagchip { font-size: clamp(5.4px, 1.02cqw, 6.6px); font-weight: 500; padding: 2px 5px; border-radius: 999px; background: var(--tag-bg); color: var(--tag-text); white-space: nowrap; }
+.m-phone { width: 34%; background: rgba(20, 10, 25, 0.9); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 11px; box-shadow: 0 12px 22px rgba(0, 0, 0, 0.5); padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+.m-phone-notch { width: 22px; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); margin: 0 auto; }
+.m-phone-card { background: rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 5px; color: #fff; font-size: 6.4px; font-weight: 600; line-height: 1.35; }
+.m-phone-card small { display: block; font-weight: 400; font-size: 5.8px; color: rgba(255, 255, 255, 0.68); margin-top: 2px; }
+.m-phone-chips { display: flex; gap: 3px; margin-top: 3px; }
+.m-phone-chip { font-size: 5.5px; font-weight: 600; padding: 1px 4px; border-radius: 4px; background: rgba(255, 130, 89, 0.28); color: #ffb59a; }
+.m-window { width: 76%; background: rgba(18, 20, 29, 0.88); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; box-shadow: 0 12px 22px rgba(0, 0, 0, 0.5); overflow: hidden; color: #fff; }
+.m-window-head { height: 12px; background: rgba(255, 255, 255, 0.06); border-bottom: 1px solid rgba(255, 255, 255, 0.08); display: flex; align-items: center; gap: 2px; padding: 0 5px; }
+.m-wdot { width: 3px; height: 3px; border-radius: 50%; background: #ff5f56; }
+.m-wdot.y { background: #ffbd2e; }
+.m-wdot.g { background: #27c93f; }
+.m-window-body { padding: 6px; display: flex; flex-direction: column; gap: 4px; font-size: 6.4px; }
+.m-wrow { display: flex; justify-content: space-between; align-items: center; gap: 4px; background: rgba(255, 255, 255, 0.07); padding: 3px 5px; border-radius: 4px; }
+.m-wbadge { font-size: 5.5px; font-weight: 600; padding: 1px 4px; border-radius: 3px; background: rgba(139, 92, 246, 0.24); color: #c4b5fd; white-space: nowrap; }
+.m-proj-title-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 0 2px; }
+.m-proj-title { font-family: 'Clash Display', sans-serif; font-weight: 700; font-size: clamp(10px, 2.1cqw, 15px); margin: 0; letter-spacing: -0.02em; }
+.m-proj-sub { font-size: clamp(7.2px, 1.35cqw, 9px); line-height: 1.5; color: var(--text-muted); margin: 0; padding: 0 2px; }
+.m-arrow { font-size: clamp(8px, 1.5cqw, 10px); color: var(--text-muted); }
+
+.m-repos { margin-top: clamp(16px, 3.8cqw, 28px); padding-top: clamp(12px, 2.6cqw, 20px); border-top: 1px solid var(--border); }
+.m-repos-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: clamp(8px, 2cqw, 14px); }
+.m-tagline { font-size: clamp(6.2px, 1.12cqw, 7.8px); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-subtle); }
+.m-h3 { font-family: 'Clash Display', sans-serif; font-weight: 600; font-size: clamp(12px, 2.7cqw, 19px); letter-spacing: -0.02em; line-height: 1.08; margin: 3px 0 0; }
+.m-search { height: clamp(18px, 3.8cqw, 26px); border-radius: 999px; border: 1px solid var(--border); background: var(--bg-card); display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 5px 0 9px; font-size: clamp(6.4px, 1.2cqw, 8.2px); color: var(--text-muted); min-width: 36%; }
+.m-kbd { font-family: ui-monospace, monospace; font-size: 6px; color: var(--text-subtle); background: var(--bg-soft); border: 1px solid var(--border); border-radius: 3px; padding: 0 3px; }
+.m-repo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.8cqw, 12px); }
+.m-repo { background: var(--bg-card); border: 1px solid var(--border); border-radius: clamp(8px, 1.5cqw, 12px); padding: clamp(8px, 1.9cqw, 13px); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.m-repo-top { display: flex; justify-content: space-between; align-items: center; gap: 5px; }
+.m-repo-name { font-family: 'Clash Display', sans-serif; font-weight: 700; font-size: clamp(9px, 1.85cqw, 12.5px); margin: 0; letter-spacing: -0.01em; }
+.m-repo-desc { font-size: clamp(7px, 1.3cqw, 8.8px); line-height: 1.5; color: var(--text-muted); margin: 0; }
+.m-repo-meta { display: flex; justify-content: space-between; align-items: center; font-size: 6.6px; color: var(--text-subtle); }
+.m-lang { display: inline-flex; align-items: center; gap: 3px; color: var(--text); font-weight: 500; }
+.m-lang i { width: 4px; height: 4px; border-radius: 50%; display: block; }
+
+.m-contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(12px, 3.4cqw, 26px); margin-top: clamp(8px, 2cqw, 14px); }
+.m-email { display: inline-flex; align-items: center; gap: 6px; padding: clamp(5px, 1.1cqw, 8px) clamp(8px, 1.6cqw, 12px); border-radius: 999px; border: 1px solid var(--border); background: var(--bg-card); box-shadow: var(--shadow); font-family: ui-monospace, monospace; font-size: clamp(6.8px, 1.22cqw, 8.8px); font-weight: 500; max-width: 100%; }
+.m-email-chip { font-family: 'Inter', sans-serif; font-size: 6.4px; font-weight: 500; padding: 1px 5px; border-radius: 999px; background: var(--tag-bg); color: var(--tag-text); }
+.m-btn-row { display: flex; gap: 6px; margin-top: clamp(10px, 2.2cqw, 18px); flex-wrap: wrap; }
+.m-btn { display: inline-flex; align-items: center; justify-content: center; min-height: clamp(20px, 3.6cqw, 28px); padding: 0 clamp(8px, 1.8cqw, 13px); border-radius: 999px; font-size: clamp(7.2px, 1.3cqw, 9.2px); font-weight: 600; }
+.m-btn.primary { background: var(--pill-bg); color: var(--pill-text); }
+.m-btn.secondary { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); }
+.m-form { display: flex; flex-direction: column; gap: clamp(7px, 1.6cqw, 12px); }
+.m-field { display: flex; flex-direction: column; gap: 3px; }
+.m-label { font-size: clamp(7.2px, 1.3cqw, 9.2px); font-weight: 600; }
+.m-input { background: var(--bg-soft); border: 1px solid var(--border); border-radius: clamp(7px, 1.3cqw, 10px); padding: clamp(4px, 1.1cqw, 8px) clamp(6px, 1.4cqw, 10px); font-size: clamp(7px, 1.25cqw, 8.8px); color: var(--text-muted); line-height: 1.35; }
+.m-input.tall { min-height: clamp(28px, 6cqw, 44px); }
+.m-submit { width: 100%; min-height: clamp(22px, 3.9cqw, 30px); border-radius: 999px; background: var(--pill-bg); color: var(--pill-text); display: flex; align-items: center; justify-content: center; font-size: clamp(7.4px, 1.35cqw, 9.4px); font-weight: 600; }
+
+.mobile-wrap { display: flex; flex-wrap: wrap; gap: 26px; align-items: flex-start; }
+.mock-browser.mobile { width: 270px; max-width: 100%; }
+.mock-browser.mobile .browser-chrome { height: 20px; padding: 0 8px; }
+.mock-browser.mobile .chrome-url { height: 12px; line-height: 12px; font-size: 6.8px; }
+.mock-browser.mobile .m-hero { padding: 46px 12px 12px; }
+.mock-browser.mobile .m-hero-title { font-size: clamp(22px, 8.8cqw, 28px); }
+.mock-browser.mobile .m-nav { top: 8px; height: 22px; padding: 0 4px 0 10px; }
+.mock-browser.mobile .m-portrait { width: 108px; margin-top: 14px; border-width: 3px; border-radius: 16px; }
+.mock-browser.mobile .m-hero-bar { margin-top: 16px; padding: 0 4px; }
+.mock-browser.mobile .m-copy { font-size: 21px; }
+.mock-browser.mobile .m-tag { font-size: 6.6px; }
+.mock-browser.mobile .m-hey { margin: 0 14px; padding: 20px 0; }
+.mock-browser.mobile .m-h2 { font-size: 24px; }
+.mock-browser.mobile .m-hey-grid { grid-template-columns: 1fr; gap: 12px; }
+.mock-browser.mobile .m-hey-bold { font-size: 11px; }
+.mock-browser.mobile .m-body { font-size: 9px; }
+.mock-browser.mobile .m-cta { font-size: 8.4px; }
+.mock-browser.mobile .m-pad { padding: 18px 14px 22px; }
+.mock-browser.mobile .m-sec-head { align-items: flex-start; flex-direction: column; gap: 8px; }
+.mock-browser.mobile .m-sec-head .m-h2 { font-size: 24px; }
+.mock-browser.mobile .m-proj-grid { grid-template-columns: 1fr; gap: 14px; }
+.mock-browser.mobile .m-cover { height: 168px; border-radius: 18px; }
+.mock-browser.mobile .m-phone { width: 34%; }
+.mock-browser.mobile .m-proj-title { font-size: 16px; }
+.mock-browser.mobile .m-proj-sub { font-size: 9px; }
+
+table.audit { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.5; }
+table.audit th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--faint); font-weight: 600; padding: 0 12px 8px 0; border-bottom: 1px solid var(--line-strong); }
+table.audit td { vertical-align: top; padding: 11px 12px 11px 0; border-bottom: 1px solid var(--line); color: var(--ink-soft); }
+table.audit td:last-child, table.audit th:last-child { padding-right: 0; }
+table.audit td:first-child { color: var(--ink); font-weight: 500; width: 33%; }
+.signal { color: var(--signal); font-weight: 600; }
+.limits { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13.5px; line-height: 1.55; color: var(--ink-soft); }
+.limits li { padding-left: 15px; position: relative; }
+.limits li::before { content: ''; position: absolute; left: 0; top: 8px; width: 4px; height: 4px; border-radius: 50%; background: var(--faint); }
+
+.footer { border-top: 1px solid var(--line); margin-top: 64px; padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 30px; font-size: 12px; line-height: 1.55; color: var(--muted); }
+.footer code { font-size: 11px; }
+
+@media (max-width: 920px) {
+  .page { padding: 40px 24px 64px; }
+  .principles { grid-template-columns: 1fr; }
+  .block { grid-template-columns: 1fr; gap: 26px; margin-top: 38px; padding-top: 30px; }
+  .frames { grid-template-columns: 1fr; }
+  .token-panels { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .page { padding: 32px 18px 56px; }
+  .type-sample { grid-template-columns: 1fr; gap: 26px; }
+  .mobile-wrap { gap: 18px; }
+  .token-notes li { grid-template-columns: 1fr; gap: 2px; }
+  table.audit { font-size: 12px; }
+  table.audit td:first-child { width: 38%; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="topline">Abdu · Portfolio · Référence de direction · 20 décembre 2026</div>
+  <h1>Un portfolio éditorial, pas une carte de visite.</h1>
+  <p class="lede">Planche de référence construite à partir des tokens et des polices réels du dépôt (<code>src/index.css</code>, <code>src/data/projects.ts</code>). Ce sont des maquettes HTML, pas des captures de l'application : elles servent à valider la direction, la hiérarchie et les contrastes avant de toucher au code.</p>
+  <div class="meta-row">
+    <span><b>6</b> sections + navbar + footer</span>
+    <span><b>2</b> thèmes, accent noir/blanc</span>
+    <span><b>2</b> polices : Clash Display et Inter</span>
+    <span><b>1440 / 375</b> largeurs cibles</span>
+  </div>
+  <nav class="toc" aria-label="Sommaire de la référence">
+    <a href="#typographie">Typographie</a>
+    <a href="#tokens">Couleurs et tokens</a>
+    <a href="#ecran-accueil">01 · Accueil</a>
+    <a href="#ecran-realisations">02 · Réalisations</a>
+    <a href="#ecran-contact">03 · Contact</a>
+    <a href="#mobile">04 · Mobile</a>
+    <a href="#ecarts">Écarts et limites</a>
+  </nav>
+
+  <ul class="principles" aria-label="Principes de direction">
+    <li><span class="num">01</span><div><h2>Le canvas d'abord, les cartes ensuite.</h2><p>Les sections À propos et Contact vivent sur le fond, séparées par un filet. Les cartes sont réservées aux projets, dépôts et témoignages.</p></div></li>
+    <li><span class="num">02</span><div><h2>Le titre porte l'écran.</h2><p>Clash Display en très grand, tracking négatif, capitales sur le hero. La hiérarchie vient de l'échelle et de l'air, pas de la décoration.</p></div></li>
+    <li><span class="num">03</span><div><h2>Papier chaud, obsidienne, zéro accent coloré d'interface.</h2><p>L'encre et le noir/blanc suffisent. La couleur arrive par les couvertures projets et les états sémantiques.</p></div></li>
+    <li><span class="num">04</span><div><h2>Deux polices, rôles étanches.</h2><p>Display pour les titres et la marque, Inter pour tout ce qui se lit de près. Liste fermée d'exceptions signature.</p></div></li>
+    <li><span class="num">05</span><div><h2>Une couverture raconte le projet.</h2><p>Dégradé sombre propre et maquette miniature (téléphone, fenêtre, navigateur). Aucune illustration de stock.</p></div></li>
+    <li><span class="num">06</span><div><h2>Chaque section change de composition.</h2><p>Scène centrée, lignes, grille de cartes, canvas sans cadre, grille sombre : le rythme est varié, jamais un gabarit répété.</p></div></li>
+  </ul>
+
+  <section class="block" id="typographie" aria-labelledby="typo-title">
+    <div class="copy">
+      <div class="index">Typographie</div>
+      <h2 id="typo-title">Deux rôles, pas un mélange.</h2>
+      <p><strong>Clash Display</strong> signe les titres à partir de 1,35 rem, le hero, les déclarations et les grands chiffres. <strong>Inter</strong> porte le corps, les métadonnées, les contrôles et les champs.</p>
+      <ul>
+        <li>Poids chargés : Clash Display 400 à 700 (le CSS demande 900 et 800 : graisse synthétisée, à éviter dans les nouvelles règles).</li>
+        <li>Interlignes : 0,85 sur le hero, 1,05 à 1,3 sur les titres, 1,55 à 1,65 sur le texte.</li>
+        <li>Mono système réservé à l'email direct, au badge clavier et aux maquettes.</li>
+        <li>Exceptions signature : wordmark, tagline du hero, noms de projets, noms de dépôts, noms de témoignages, labels de stack et sous-titres de fiche en modale.</li>
+      </ul>
+    </div>
+    <div class="type-sample">
+      <div>
+        <span class="type-label">Display · Clash Display 700 · hero</span>
+        <div class="display-sample">SOFTWARE<br>ENGINEER</div>
+        <div class="body-meta" style="margin-top:12px">Capitales, interligne 0,85, tracking -0,04em</div>
+      </div>
+      <div>
+        <span class="type-label">Texte courant · Inter 400</span>
+        <p class="body-sample">Je conçois et déploie des applications web réactives, des applications mobiles iOS/Android et des logiciels desktop sur mesure. 0123456789</p>
+        <div class="body-meta"><b>0,95 rem</b> · interligne 1,65 · <code>--text-muted</code></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="tokens" aria-labelledby="tokens-title">
+    <div class="copy">
+      <div class="index">Couleurs et tokens</div>
+      <h2 id="tokens-title">Le papier, l'obsidienne, un accent.</h2>
+      <p>Les valeurs ci-contre sont recopiées de <code>src/index.css</code>. Les seules couleurs hors tokens sont les dégradés des couvertures projets et quelques couleurs sémantiques de maquettes.</p>
+      <ul>
+        <li>Rayons : 24 px (couvertures, cartes, modale), 14 px (dépôts, champs), pilule pour navbar, CTA et recherche.</li>
+        <li>Easing : <code>cubic-bezier(0.16, 1, 0.3, 1)</code>.</li>
+        <li>Grain global : <code>grain.png</code> à 4 % d'opacité.</li>
+        <li>Écart mesuré : <code>--text-subtle</code> en sombre tombe à 4,18:1 sur carte et 3,94:1 sur fond doux, sous AA 4,5:1.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="token-panels">
+        <div class="panel">
+          <div class="panel-head"><span>Clair</span><code>#f5f2eb</code></div>
+          <ul class="swatches">
+            <li><span class="sw" style="background:#f5f2eb"></span><span>--bg</span><code>#f5f2eb</code></li>
+            <li><span class="sw" style="background:#ffffff"></span><span>--bg-card</span><code>#ffffff</code></li>
+            <li><span class="sw" style="background:#eae5da"></span><span>--bg-soft</span><code>#eae5da</code></li>
+            <li><span class="sw" style="background:#000000"></span><span>--text</span><code>#000000</code></li>
+            <li><span class="sw" style="background:#444444"></span><span>--text-muted</span><code>#444444</code></li>
+            <li><span class="sw" style="background:#666666"></span><span>--text-subtle</span><code>#666666</code></li>
+            <li><span class="sw" style="background:#111111"></span><span>--pill-bg</span><code>#111111</code></li>
+            <li><span class="sw" style="background:#e6e1d5"></span><span>--tag-bg</span><code>#e6e1d5</code></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><span>Sombre</span><code>#0a0a0c</code></div>
+          <ul class="swatches">
+            <li><span class="sw" style="background:#0a0a0c"></span><span>--bg</span><code>#0a0a0c</code></li>
+            <li><span class="sw" style="background:#141418"></span><span>--bg-card</span><code>#141418</code></li>
+            <li><span class="sw" style="background:#1a1a20"></span><span>--bg-soft</span><code>#1a1a20</code></li>
+            <li><span class="sw" style="background:#ffffff"></span><span>--text</span><code>#ffffff</code></li>
+            <li><span class="sw" style="background:#9999a6"></span><span>--text-muted</span><code>#9999a6</code></li>
+            <li><span class="sw" style="background:#777788"></span><span>--text-subtle</span><code>#777788</code></li>
+            <li><span class="sw" style="background:#1c1c22"></span><span>--pill-bg</span><code>#1c1c22</code></li>
+            <li><span class="sw" style="background:#22222c"></span><span>--tag-bg</span><code>#22222c</code></li>
+          </ul>
+        </div>
+      </div>
+      <ul class="token-notes">
+        <li><b>--radius</b><span>24 px, couvertures, portrait, cartes témoignages et modale</span></li>
+        <li><b>--radius-sm</b><span>14 px, cartes dépôts, champs et textarea</span></li>
+        <li><b>--shadow</b><span>0 12px 36px -6px rgba(0,0,0,.06) en clair, ombre renforcée en sombre</span></li>
+        <li><b>--pulse-green</b><span>#10b981, disponibilité et confirmations</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="ecran-accueil" aria-labelledby="accueil-title">
+    <div class="copy">
+      <div class="index">01 · Accueil</div>
+      <h2 id="accueil-title">Le hero est un acte typographique.</h2>
+      <p>« SOFTWARE ENGINEER » domine, le portrait noir et blanc se pose en chevauchement, l'étoile et l'éclair encadrent la scène. La section « Hey ! » enchaîne sur l'identité et une seule action vers les réalisations.</p>
+      <ul>
+        <li>Navbar pilule noire centrée, wordmark « Abdu » à gauche, bouton menu à droite.</li>
+        <li>Titre en deux lignes capitales, portrait en cadre noir et blanc, barre copyright/tagline.</li>
+        <li>Fond papier chaud en clair, obsidienne en sombre, même structure.</li>
+        <li>Les boucles de l'étoile et de l'éclair sont une dette, pas une règle à étendre.</li>
+      </ul>
+    </div>
+    <div class="frames">
+      <div class="frame-wrap">
+        <span class="frame-cap">Clair · extrait hero + Hey</span>
+        <div class="mock-browser">
+          <div class="browser-chrome"><span class="cd"></span><span class="cd"></span><span class="cd"></span><span class="chrome-url">abdu-63.github.io/portfolio/</span></div>
+          <div class="site light">
+            <div class="m-nav"><span class="m-brand">Abdu</span><span class="m-dots">•••</span></div>
+            <div class="m-hero">
+              <div class="m-stage">
+                <img class="m-star" src="../../public/3d-star.png" alt="">
+                <h3 class="m-hero-title"><span>SOFTWARE</span><span>ENGINEER</span></h3>
+                <div class="m-portrait"><img src="../../public/photo-de-profil.jpg" alt="Portrait d'Abdu"></div>
+                <img class="m-bolt" src="../../public/3d-bolt.png" alt="">
+              </div>
+              <div class="m-hero-bar"><span class="m-copy">©2026</span><span class="m-tag">/ Créateur depuis 2025</span></div>
+            </div>
+            <div class="m-hey">
+              <div class="m-h2">Hey !</div>
+              <div class="m-hey-grid">
+                <p class="m-hey-bold">Je suis Abdu, développeur passionné basé à Lyon, créateur d'applications web, mobiles et de logiciels sur mesure.</p>
+                <div>
+                  <p class="m-body">Ingénieur logiciel et développeur fullstack spécialisé dans la création d'interfaces modernes, rapides et performantes.</p>
+                  <span class="m-cta">Découvrir mes réalisations <span aria-hidden="true">↗</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="frame-wrap">
+        <span class="frame-cap">Sombre · extrait hero + Hey</span>
+        <div class="mock-browser">
+          <div class="browser-chrome"><span class="cd"></span><span class="cd"></span><span class="cd"></span><span class="chrome-url">abdu-63.github.io/portfolio/</span></div>
+          <div class="site dark">
+            <div class="m-nav"><span class="m-brand">Abdu</span><span class="m-dots">•••</span></div>
+            <div class="m-hero">
+              <div class="m-stage">
+                <img class="m-star" src="../../public/3d-star.png" alt="">
+                <h3 class="m-hero-title"><span>SOFTWARE</span><span>ENGINEER</span></h3>
+                <div class="m-portrait"><img src="../../public/photo-de-profil.jpg" alt="Portrait d'Abdu"></div>
+                <img class="m-bolt" src="../../public/3d-bolt.png" alt="">
+              </div>
+              <div class="m-hero-bar"><span class="m-copy">©2026</span><span class="m-tag">/ Créateur depuis 2025</span></div>
+            </div>
+            <div class="m-hey">
+              <div class="m-h2">Hey !</div>
+              <div class="m-hey-grid">
+                <p class="m-hey-bold">Je suis Abdu, développeur passionné basé à Lyon, créateur d'applications web, mobiles et de logiciels sur mesure.</p>
+                <div>
+                  <p class="m-body">Ingénieur logiciel et développeur fullstack spécialisé dans la création d'interfaces modernes, rapides et performantes.</p>
+                  <span class="m-cta">Découvrir mes réalisations <span aria-hidden="true">↗</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="ecran-realisations" aria-labelledby="realisations-title">
+    <div class="copy">
+      <div class="index">02 · Réalisations</div>
+      <h2 id="realisations-title">Les maquettes de couverture font le récit.</h2>
+      <p>Chaque projet garde son dégradé et sa miniature. Sous la grille, le bloc dépôts vit directement sur le canvas : recherche, cartes à bordure fine, méta de langage.</p>
+      <ul>
+        <li>Deux colonnes en desktop (min 440 px par carte), une colonne sous 1024 px.</li>
+        <li>Couverture 340 px, rayon 24 px, bordure et ombre ; la maquette interne s'anime légèrement au survol.</li>
+        <li>Badge « Projet Privé » en rose seulement sur les projets concernés.</li>
+        <li>Les boutons <code>.btn</code> et tags <code>.tag-chip</code> sont ici montrés dans leur rendu cible : ces classes manquent encore dans <code>index.css</code>.</li>
+      </ul>
+    </div>
+    <div class="frames">
+      <div class="frame-wrap">
+        <span class="frame-cap">Clair · extrait projets + dépôts</span>
+        <div class="mock-browser">
+          <div class="browser-chrome"><span class="cd"></span><span class="cd"></span><span class="cd"></span><span class="chrome-url">abdu-63.github.io/portfolio/#projects</span></div>
+          <div class="site light">
+            <div class="m-pad">
+              <div class="m-sec-head">
+                <div class="m-h2">Projets Récents</div>
+                <span class="m-link">Voir tous les repos ↗</span>
+              </div>
+              <div class="m-proj-grid">
+                <article class="m-proj">
+                  <div class="m-cover cover-soma">
+                    <div class="m-phone">
+                      <div class="m-phone-notch"></div>
+                      <div class="m-phone-card">Soma • Séance A<small>6 exercices, 3 séries</small><span class="m-phone-chips"><span class="m-phone-chip">Pompes</span><span class="m-phone-chip">Tractions</span></span></div>
+                      <div class="m-phone-card">Repos · 01:30</div>
+                    </div>
+                    <div class="m-cover-inner"><div class="m-cover-tags"><span class="m-tagchip">JavaScript</span><span class="m-tagchip">PWA</span></div></div>
+                  </div>
+                  <div class="m-proj-title-row"><h4 class="m-proj-title">Soma</h4><span class="m-arrow">↗</span></div>
+                  <p class="m-proj-sub">Carnet d'entraînement de musculation : séances A/B, suivi des séries et statistiques hebdomadaires, installable en PWA.</p>
+                </article>
+                <article class="m-proj">
+                  <div class="m-cover cover-poulpo">
+                    <div class="m-window">
+                      <div class="m-window-head"><span class="m-wdot"></span><span class="m-wdot y"></span><span class="m-wdot g"></span></div>
+                      <div class="m-window-body">
+                        <div class="m-wrow"><span>Poulpo • Neo4j</span><span class="m-wbadge">Niveau 4</span></div>
+                        <div class="m-wrow"><span>Modèle graphe</span><span>8 / 10 leçons</span></div>
+                        <div class="m-wrow"><span>Cypher : MATCH &amp; RETURN</span><span>QCM</span></div>
+                      </div>
+                    </div>
+                    <div class="m-cover-inner"><div class="m-cover-tags"><span class="m-tagchip">JavaScript</span><span class="m-tagchip">Éducation</span></div></div>
+                  </div>
+                  <div class="m-proj-title-row"><h4 class="m-proj-title">Poulpo</h4><span class="m-arrow">↗</span></div>
+                  <p class="m-proj-sub">Réviser le NoSQL, Java et le Machine Learning en s'amusant, façon Duolingo.</p>
+                </article>
+              </div>
+              <div class="m-repos">
+                <div class="m-repos-head">
+                  <div>
+                    <div class="m-tagline">/ Github Repositories</div>
+                    <div class="m-h3">Tous mes Dépôts Publics</div>
+                  </div>
+                  <div class="m-search"><span>Rechercher un dépôt...</span><span class="m-kbd">⌘K</span></div>
+                </div>
+                <div class="m-repo-grid">
+                  <div class="m-repo">
+                    <div class="m-repo-top"><h5 class="m-repo-name">sudocross</h5><span class="m-arrow">↗</span></div>
+                    <p class="m-repo-desc">Le combo ultime de jeux de logique : Sudoku &amp; Picross.</p>
+                    <div class="m-repo-meta"><span class="m-lang"><i style="background:#3178c6"></i>TypeScript</span><span>GitHub</span></div>
+                  </div>
+                  <div class="m-repo">
+                    <div class="m-repo-top"><h5 class="m-repo-name">quizz-sql</h5><span class="m-arrow">↗</span></div>
+                    <p class="m-repo-desc">Application web interactive pour maîtriser le SQL (QCM, examens &amp; flashcards).</p>
+                    <div class="m-repo-meta"><span class="m-lang"><i style="background:#f1e05a"></i>JavaScript</span><span>GitHub</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="frame-wrap">
+        <span class="frame-cap">Sombre · extrait projets + dépôts</span>
+        <div class="mock-browser">
+          <div class="browser-chrome"><span class="cd"></span><span class="cd"></span><span class="cd"></span><span class="chrome-url">abdu-63.github.io/portfolio/#projects</span></div>
+          <div class="site dark">
+            <div class="m-pad">
+              <div class="m-sec-head">
+                <div class="m-h2">Projets Récents</div>
+                <span class="m-link">Voir tous les repos ↗</span>
+              </div>
+              <div class="m-proj-grid">
+                <article class="m-proj">
+                  <div class="m-cover cover-soma">
+                    <div class="m-phone">
+                      <div class="m-phone-notch"></div>
+                      <div class="m-phone-card">Soma • Séance A<small>6 exercices, 3 séries</small><span class="m-phone-chips"><span class="m-phone-chip">Pompes</span><span class="m-phone-chip">Tractions</span></span></div>
+                      <div class="m-phone-card">Repos · 01:30</div>
+                    </div>
+                    <div class="m-cover-inner"><div class="m-cover-tags"><span class="m-tagchip">JavaScript</span><span class="m-tagchip">PWA</span></div></div>
+                  </div>
+                  <div class="m-proj-title-row"><h4 class="m-proj-title">Soma</h4><span class="m-arrow">↗</span></div>
+                  <p class="m-proj-sub">Carnet d'entraînement de musculation : séances A/B, suivi des séries et statistiques hebdomadaires, installable en PWA.</p>
+                </article>
+                <article class="m-proj">
+                  <div class="m-cover cover-poulpo">
+                    <div class="m-window">
+                      <div class="m-window-head"><span class="m-wdot"></span><span class="m-wdot y"></span><span class="m-wdot g"></span></div>
+                      <div class="m-window-body">
+                        <div class="m-wrow"><span>Poulpo • Neo4j</span><span class="m-wbadge">Niveau 4</span></div>
+                        <div class="m-wrow"><span>Modèle graphe</span><span>8 / 10 leçons</span></div>
+                        <div class="m-wrow"><span>Cypher : MATCH &amp; RETURN</span><span>QCM</span></div>
+                      </div>
+                    </div>
+                    <div class="m-cover-inner"><div class="m-cover-tags"><span class="m-tagchip">JavaScript</span><span class="m-tagchip">Éducation</span></div></div>
+                  </div>
+                  <div class="m-proj-title-row"><h4 class="m-proj-title">Poulpo</h4><span class="m-arrow">↗</span></div>
+                  <p class="m-proj-sub">Réviser le NoSQL, Java et le Machine Learning en s'amusant, façon Duolingo.</p>
+                </article>
+              </div>
+              <div class="m-repos">
+                <div class="m-repos-head">
+                  <div>
+                    <div class="m-tagline">/ Github Repositories</div>
+                    <div class="m-h3">Tous mes Dépôts Publics</div>
+                  </div>
+                  <div class="m-search"><span>Rechercher un dépôt...</span><span class="m-kbd">⌘K</span></div>
+                </div>
+                <div class="m-repo-grid">
+                  <div class="m-repo">
+                    <div class="m-repo-top"><h5 class="m-repo-name">sudocross</h5><span class="m-arrow">↗</span></div>
+                    <p class="m-repo-desc">Le combo ultime de jeux de logique : Sudoku &amp; Picross.</p>
+                    <div class="m-repo-meta"><span class="m-lang"><i style="background:#3178c6"></i>TypeScript</span><span>GitHub</span></div>
+                  </div>
+                  <div class="m-repo">
+                    <div class="m-repo-top"><h5 class="m-repo-name">quizz-sql</h5><span class="m-arrow">↗</span></div>
+                    <p class="m-repo-desc">Application web interactive pour maîtriser le SQL (QCM, examens &amp; flashcards).</p>
+                    <div class="m-repo-meta"><span class="m-lang"><i style="background:#f1e05a"></i>JavaScript</span><span>GitHub</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="ecran-contact" aria-labelledby="contact-title">
+    <div class="copy">
+      <div class="index">03 · Contact</div>
+      <h2 id="contact-title">Le formulaire sur le canvas, sans carte intermédiaire.</h2>
+      <p>Deux colonnes : à gauche le message, l'email direct copiable et les liens de secours ; à droite les champs et l'action d'envoi. Le pied de section est une simple ligne.</p>
+      <ul>
+        <li>Champs adossés à <code>--bg-soft</code>, rayon 14 px, focus accent.</li>
+        <li>Bouton d'envoi pleine largeur, pilule sombre, cible ≥ 44 px (classe <code>.btn-primary</code> à créer).</li>
+        <li>Le toast de copie vit en bas à droite ; sur mobile il prend toute la largeur.</li>
+        <li>Confirmation et erreur doivent rester visibles et annoncées (<code>aria-live</code>).</li>
+      </ul>
+    </div>
+    <div class="frames">
+      <div class="frame-wrap">
+        <span class="frame-cap">Clair · extrait contact</span>
+        <div class="mock-browser">
+          <div class="browser-chrome"><span class="cd"></span><span class="cd"></span><span class="cd"></span><span class="chrome-url">abdu-63.github.io/portfolio/#contact</span></div>
+          <div class="site light">
+            <div class="m-pad">
+              <div class="m-tagline">/ Contact &amp; collaboration</div>
+              <div class="m-h2" style="margin-top: 6px">Discutons de votre projet</div>
+              <div class="m-contact-grid">
+                <div>
+                  <p class="m-body">Vous avez un projet en tête, une opportunité ou souhaitez échanger ? Je suis toujours ouvert aux discussions passionnantes.</p>
+                  <span class="m-email">abdur.palta@icloud.com <span class="m-email-chip">Copier</span></span>
+                  <div class="m-btn-row"><span class="m-btn secondary">GitHub ↗</span><span class="m-btn primary">Envoyer un email ↗</span></div>
+                </div>
+                <div class="m-form">
+                  <div class="m-field"><span class="m-label">Votre Nom</span><span class="m-input">Ex: Jean Dupont</span></div>
+                  <div class="m-field"><span class="m-label">Votre Email</span><span class="m-input">name@example.com</span></div>
+                  <div class="m-field"><span class="m-label">Votre Projet / Message</span><span class="m-input tall">Décrivez brièvement votre projet...</span></div>
+                  <span class="m-submit">Envoyer le message →</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="frame-wrap">
+        <span class="frame-cap">Sombre · extrait contact</span>
+        <div class="mock-browser">
+          <div class="browser-chrome"><span class="cd"></span><span class="cd"></span><span class="cd"></span><span class="chrome-url">abdu-63.github.io/portfolio/#contact</span></div>
+          <div class="site dark">
+            <div class="m-pad">
+              <div class="m-tagline">/ Contact &amp; collaboration</div>
+              <div class="m-h2" style="margin-top: 6px">Discutons de votre projet</div>
+              <div class="m-contact-grid">
+                <div>
+                  <p class="m-body">Vous avez un projet en tête, une opportunité ou souhaitez échanger ? Je suis toujours ouvert aux discussions passionnantes.</p>
+                  <span class="m-email">abdur.palta@icloud.com <span class="m-email-chip">Copier</span></span>
+                  <div class="m-btn-row"><span class="m-btn secondary">GitHub ↗</span><span class="m-btn primary">Envoyer un email ↗</span></div>
+                </div>
+                <div class="m-form">
+                  <div class="m-field"><span class="m-label">Votre Nom</span><span class="m-input">Ex: Jean Dupont</span></div>
+                  <div class="m-field"><span class="m-label">Votre Email</span><span class="m-input">name@example.com</span></div>
+                  <div class="m-field"><span class="m-label">Votre Projet / Message</span><span class="m-input tall">Décrivez brièvement votre projet...</span></div>
+                  <span class="m-submit">Envoyer le message →</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="mobile" aria-labelledby="mobile-title">
+    <div class="copy">
+      <div class="index">04 · Mobile</div>
+      <h2 id="mobile-title">375 px : la même voix, pas une version au rabais.</h2>
+      <p>Le hero garde son échelle et son portrait, la grille projets passe à une colonne, les marges tombent à 16 px. Les cadres ci-contre sont des cadres navigateur étroits, pas des écrans natifs.</p>
+      <ul>
+        <li>Navbar à 14 px du haut, pilule 44 px, dropdown limité à la largeur disponible.</li>
+        <li>Titre hero entre 1,9 rem et 3,5 rem, portrait 120 à 150 px.</li>
+        <li>Cover projet entre 220 et 290 px de haut, rayon 18 px.</li>
+        <li>Vérifier l'absence de débordement horizontal à 375 et 380 px.</li>
+      </ul>
+    </div>
+    <div class="mobile-wrap">
+      <div class="frame-wrap">
+        <span class="frame-cap">Clair · 375 px, hero + Hey</span>
+        <div class="mock-browser mobile">
+          <div class="browser-chrome"><span class="cd"></span><span class="cd"></span><span class="cd"></span><span class="chrome-url">abdu-63.github.io/portfolio/</span></div>
+          <div class="site light">
+            <div class="m-nav"><span class="m-brand">Abdu</span><span class="m-dots">•••</span></div>
+            <div class="m-hero">
+              <div class="m-stage">
+                <img class="m-star" src="../../public/3d-star.png" alt="">
+                <h3 class="m-hero-title"><span>SOFTWARE</span><span>ENGINEER</span></h3>
+                <div class="m-portrait"><img src="../../public/photo-de-profil.jpg" alt="Portrait d'Abdu"></div>
+              </div>
+              <div class="m-hero-bar"><span class="m-copy">©2026</span><span class="m-tag">/ Créateur depuis 2025</span></div>
+            </div>
+            <div class="m-hey">
+              <div class="m-h2">Hey !</div>
+              <div class="m-hey-grid">
+                <p class="m-hey-bold">Je suis Abdu, développeur passionné basé à Lyon, créateur d'applications web, mobiles et de logiciels sur mesure.</p>
+                <div>
+                  <p class="m-body">Ingénieur logiciel et développeur fullstack spécialisé dans la création d'interfaces modernes, rapides et performantes.</p>
+                  <span class="m-cta">Découvrir mes réalisations ↗</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="frame-wrap">
+        <span class="frame-cap">Sombre · 375 px, projets</span>
+        <div class="mock-browser mobile">
+          <div class="browser-chrome"><span class="cd"></span><span class="cd"></span><span class="cd"></span><span class="chrome-url">abdu-63.github.io/portfolio/#projects</span></div>
+          <div class="site dark">
+            <div class="m-pad">
+              <div class="m-sec-head">
+                <div class="m-h2">Projets Récents</div>
+                <span class="m-link">Voir tous les repos ↗</span>
+              </div>
+              <div class="m-proj-grid">
+                <article class="m-proj">
+                  <div class="m-cover cover-soma">
+                    <div class="m-phone">
+                      <div class="m-phone-notch"></div>
+                      <div class="m-phone-card">Soma • Séance A<small>6 exercices, 3 séries</small><span class="m-phone-chips"><span class="m-phone-chip">Pompes</span><span class="m-phone-chip">Tractions</span></span></div>
+                      <div class="m-phone-card">Repos · 01:30</div>
+                    </div>
+                    <div class="m-cover-inner"><div class="m-cover-tags"><span class="m-tagchip">JavaScript</span><span class="m-tagchip">PWA</span><span class="m-tagchip">Offline-First</span></div></div>
+                  </div>
+                  <div class="m-proj-title-row"><h4 class="m-proj-title">Soma</h4><span class="m-arrow">↗</span></div>
+                  <p class="m-proj-sub">Carnet d'entraînement de musculation : séances A/B, suivi des séries et statistiques hebdomadaires, installable en PWA.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="ecarts" aria-labelledby="ecarts-title">
+    <div class="copy">
+      <div class="index">Écarts et limites</div>
+      <h2 id="ecarts-title">Ce que le code dit déjà, et ce qui reste à corriger.</h2>
+      <p>La direction est celle du code existant. Les points ci-contre sont des dettes mesurées le 20 décembre 2026, reprises dans le skill <code>.agents/skills/portfolio-design</code>.</p>
+      <ul class="limits">
+        <li>Les écrans sont des extraits de sections reconstitués, pas la page entière ni une capture de l'application.</li>
+        <li>La planche ne montre pas les animations framer-motion (étoile, éclair, manifeste au scroll), les états réels de l'API GitHub, le formulaire fonctionnel ni le rendu natif d'autres polices.</li>
+        <li>Les états de survol et de focus ne sont pas joués dans les maquettes : voir <code>ux-patterns.md</code>.</li>
+        <li>Largeurs vérifiées pour cette planche : 1440 px et 375 px.</li>
+      </ul>
+    </div>
+    <div>
+      <table class="audit">
+        <thead>
+          <tr><th>Constat mesuré dans le code</th><th>Décision ou dette</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Classes <code>.btn</code>, <code>.tag-chip</code>, <code>.section-*</code>, <code>.readme-*</code> utilisées dans le JSX mais absentes de <code>src/index.css</code></td><td><span class="signal">Dette prioritaire.</span> Les définir dans <code>index.css</code> avec les tokens ; ne pas laisser des boutons sans affordance.</td></tr>
+          <tr><td>Clash Display 900 et 800 demandés, seuls 400 à 700 sont chargés</td><td>Rester sur les poids chargés dans les nouvelles règles ; ne pas ajouter de graisse synthétisée.</td></tr>
+          <tr><td><code>--text-subtle</code> sombre : 4,18:1 sur carte, 3,94:1 sur fond doux</td><td><span class="signal">Échec AA texte normal.</span> Éclaircir le token ou passer ces textes sur <code>--text-muted</code>.</td></tr>
+          <tr><td>Boucles infinies étoile, éclair et point de statut ; <code>prefers-reduced-motion</code> ne couvre que le CSS</td><td>Retirer ou geler les boucles à l'édition ; ajouter <code>MotionConfig reducedMotion="user"</code>.</td></tr>
+          <tr><td>Chiffres 6+ / 10+ / 3 et témoignages 5.0 avec noms de clients non sourcés</td><td>Calculer depuis les données ou retirer ; demander une source avant de modifier.</td></tr>
+          <tr><td>README « inspiré d'Apple » ; <code>src/index.css</code> « 1:1 Majd Framer Portfolio »</td><td>Le CSS fait foi : l'identité est le canvas éditorial papier/obsidienne, pas le glassmorphism Apple.</td></tr>
+          <tr><td><code>Services.tsx</code> duplique l'export <code>services</code> de <code>src/data/projects.ts</code></td><td>Choisir une source unique avant d'éditer les offres.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>Direction, tokens et UX dans <code>.agents/skills/portfolio-design/SKILL.md</code> et ses <code>references/</code>.</span>
+    <span>Maquette HTML, pas une capture de l'application. Tokens recopiés de <code>src/index.css</code>, polices locales dans <code>assets/</code>.</span>
+  </footer>
+</main>
+</body>
+</html>
