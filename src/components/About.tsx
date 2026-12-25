@@ -1,19 +1,19 @@
 import { motion } from "framer-motion";
 import { useLang, t } from "../i18n";
-import { profile } from "../data/projects";
+import { featuredProjects, profile } from "../data/projects";
 
 const skillCategories = [
   {
     name: { fr: "Langages Core", en: "Core Languages" },
-    skills: ["TypeScript", "JavaScript", "Swift", "Rust", "Python", "SQL", "HTML5 / CSS3"],
+    skills: ["TypeScript", "JavaScript", "Swift", "Rust", "Python", "SQL", "C", "Java", "HTML5 / CSS3"],
   },
   {
     name: { fr: "Frameworks & UI", en: "Frameworks & UI" },
-    skills: ["React 19", "Next.js", "React Native", "Expo SDK", "Tauri v2", "Vite", "Tailwind CSS"],
+    skills: ["React 19", "Next.js", "React Native", "Expo SDK", "Tauri v2", "Vite", "Tailwind CSS", "Astro"],
   },
   {
-    name: { fr: "Mobile & Backend", en: "Mobile & Backend" },
-    skills: ["SwiftUI / Swift Widget", "Node.js", "Supabase", "REST APIs", "MMKV", "SQLite"],
+    name: { fr: "Mobile, Backend & Data", en: "Mobile, Backend & Data" },
+    skills: ["SwiftUI / Swift Widget", "Node.js", "Supabase", "REST APIs", "Shopify / Liquid", "MMKV", "SQLite", "NoSQL"],
   },
 ];
 
@@ -49,7 +49,6 @@ export default function About() {
         </h2>
       </div>
 
-      {/* Hero Bio Statement Directly on Canvas */}
       <motion.div
         className="about-hero-block"
         initial={{ opacity: 0, y: 20 }}
@@ -58,14 +57,14 @@ export default function About() {
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="status-pill">
-          <div className="status-dot-container">
+          <div className="status-dot-container" aria-hidden="true">
             <span className="status-dot-ping" />
             <span className="status-dot" />
           </div>
           <span className="status-text">{t(profile.availability.fr, profile.availability.en, lang)}</span>
-          <span className="status-pill-divider" />
+          <span className="status-pill-divider" aria-hidden="true" />
           <div className="status-location-badge">
-            <svg className="status-location-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg className="status-location-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
               <circle cx="12" cy="10" r="3" />
             </svg>
@@ -75,22 +74,21 @@ export default function About() {
 
         <p className="about-giant-statement">
           {t(
-            "Je conçois et déploie des applications web réactives, des applications mobiles iOS/Android et des logiciels desktop sur mesure.",
-            "I design, build, and deploy responsive web apps, native iOS/Android mobile applications, and custom desktop software.",
+            "Étudiant en Bachelor Développeur Data & IA à l'ECE Lyon, je conçois et déploie des applications web, des applications mobiles iOS/Android et des logiciels desktop sur mesure.",
+            "As a Data & AI Bachelor student at ECE Lyon, I design and ship web applications, iOS/Android mobile apps and custom desktop software.",
             lang
           )}
         </p>
 
         <p className="about-sub-statement">
           {t(
-            "Mon approche repose sur l'utilisation des meilleures technologies modernes (React, TypeScript, Swift, Tauri/Rust) pour créer des produits fiables, ultra-rapides et agréables à utiliser au quotidien.",
-            "My engineering philosophy relies on leveraging modern tech stacks (React, TypeScript, Swift, Tauri/Rust) to deliver reliable, fast, and delightful software.",
+            "Je travaille avec React, TypeScript, Swift, Python et Tauri/Rust, avec une attention particulière à la performance, à l'accessibilité et à la clarté du code.",
+            "I work with React, TypeScript, Swift, Python and Tauri/Rust, with a strong focus on performance, accessibility and clean code.",
             lang
           )}
         </p>
       </motion.div>
 
-      {/* Frameless Horizontal Stats Row */}
       <motion.div
         className="about-stats-strip"
         initial={{ opacity: 0, y: 20 }}
@@ -99,22 +97,21 @@ export default function About() {
         transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="about-stat-cell">
-          <div className="about-stat-number">6+</div>
-          <div className="about-stat-label">{t("Projets majeurs", "Featured projects", lang)}</div>
+          <div className="about-stat-number">{featuredProjects.length}</div>
+          <div className="about-stat-label">{t("Projets présentés", "Projects showcased", lang)}</div>
         </div>
-        <div className="about-stat-divider" />
-        <div className="about-stat-cell">
-          <div className="about-stat-number">10+</div>
-          <div className="about-stat-label">{t("Dépôts publics", "Public repos", lang)}</div>
-        </div>
-        <div className="about-stat-divider" />
+        <div className="about-stat-divider" aria-hidden="true" />
         <div className="about-stat-cell">
           <div className="about-stat-number">3</div>
-          <div className="about-stat-label">{t("Plateformes (Web/Mobile/Desktop)", "Platforms", lang)}</div>
+          <div className="about-stat-label">{t("Plateformes (Web, Mobile, Desktop)", "Platforms (Web, Mobile, Desktop)", lang)}</div>
+        </div>
+        <div className="about-stat-divider" aria-hidden="true" />
+        <div className="about-stat-cell">
+          <div className="about-stat-number">3</div>
+          <div className="about-stat-label">{t("Langues parlées", "Languages spoken", lang)}</div>
         </div>
       </motion.div>
 
-      {/* 2-Column Frameless Details (Pillars & Tech Stack) */}
       <div className="about-details-grid">
         <motion.div
           className="about-details-col"
@@ -127,7 +124,7 @@ export default function About() {
           <div className="about-pillars-list">
             {pillars.map((p) => (
               <div key={p.title.en} className="about-pillar-row">
-                <div className="about-pillar-line" />
+                <div className="about-pillar-line" aria-hidden="true" />
                 <div className="about-pillar-content">
                   <div className="about-pillar-title">{p.title[lang]}</div>
                   <div className="about-pillar-desc">{p.desc[lang]}</div>

@@ -7,15 +7,23 @@ import { MailIcon, CheckIcon } from "./Icons";
 export default function Contact() {
   const { lang } = useLang();
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(profile.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+  const handleCopyEmail = async () => {
+    setCopyError(false);
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+      setCopyError(true);
+      setTimeout(() => setCopyError(false), 4000);
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -45,7 +53,7 @@ export default function Contact() {
       if (result.success) {
         setFormSubmitted(true);
         setFormData({ name: "", email: "", message: "" });
-        setTimeout(() => setFormSubmitted(false), 5000);
+        setTimeout(() => setFormSubmitted(false), 8000);
       } else {
         setSubmitError(
           t(
@@ -80,7 +88,6 @@ export default function Contact() {
       </div>
 
       <div className="contact-frameless-grid">
-        {/* Left Column: Direct Info & CTAs */}
         <motion.div
           className="contact-left-col"
           initial={{ opacity: 0, x: -20 }}
@@ -90,8 +97,8 @@ export default function Contact() {
         >
           <p className="contact-lead-text">
             {t(
-              "Vous avez un projet en tête, une opportunité ou souhaitez échanger ? Je suis toujours ouvert aux discussions passionnantes.",
-              "Have a project, freelance opportunity, or technical challenge in mind? Feel free to send a message.",
+              "Vous avez un stage, un projet ou une opportunité à me proposer ? Je suis disponible pour échanger et je réponds rapidement.",
+              "Do you have an internship, a project or an opportunity to discuss? I'm available to talk and I usually reply quickly.",
               lang
             )}
           </p>
@@ -103,7 +110,7 @@ export default function Contact() {
             <span className="tag-chip">{copied ? t("Copié !", "Copied!", lang) : t("Copier", "Copy", lang)}</span>
           </button>
 
-          <div style={{ marginTop: "32px", display: "flex", gap: "12px" }}>
+          <div className="contact-actions">
             <a
               href={`https://github.com/${githubUsername}`}
               target="_blank"
@@ -112,13 +119,20 @@ export default function Contact() {
             >
               GitHub ↗
             </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-secondary"
+            >
+              LinkedIn ↗
+            </a>
             <a href={`mailto:${profile.email}`} className="btn btn-primary">
               {t("Envoyer un email", "Send email", lang)} ↗
             </a>
           </div>
         </motion.div>
 
-        {/* Right Column: Form directly on Canvas */}
         <motion.form
           className="contact-frameless-form"
           onSubmit={handleSubmit}
@@ -171,7 +185,13 @@ export default function Contact() {
             />
           </div>
 
-          <button type="submit" className="btn btn-primary" style={{ width: "100%" }} disabled={isSubmitting}>
+          <button
+            type="submit"
+            className="btn btn-primary"
+            style={{ width: "100%" }}
+            disabled={isSubmitting}
+            aria-busy={isSubmitting}
+          >
             {isSubmitting
               ? t("Envoi en cours...", "Sending...", lang)
               : t("Envoyer le message", "Submit message", lang)}{" "}
@@ -180,6 +200,8 @@ export default function Contact() {
 
           {formSubmitted && (
             <motion.p
+              role="status"
+              aria-live="polite"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               style={{ color: "var(--pulse-green)", fontWeight: 500, margin: 0, display: "inline-flex", alignItems: "center", gap: "6px" }}
@@ -190,6 +212,7 @@ export default function Contact() {
 
           {submitError && (
             <motion.p
+              role="alert"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               style={{ color: "#ef4444", fontWeight: 500, margin: 0, fontSize: "0.9rem" }}
@@ -200,15 +223,23 @@ export default function Contact() {
         </motion.form>
       </div>
 
-      {copied && (
+      {(copied || copyError) && (
         <motion.div
           className="toast"
+          role="status"
+          aria-live="polite"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 20 }}
           style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}
         >
-          <CheckIcon size={16} /> {t("Adresse email copieuse dans le presse-papier !", "Email address copied to clipboard!", lang)}
+          {copied ? (
+            <>
+              <CheckIcon size={16} /> {t("Adresse email copiée dans le presse-papier !", "Email address copied to clipboard!", lang)}
+            </>
+          ) : (
+            t("Impossible de copier l'adresse. Utilisez le bouton email.", "Could not copy the address. Use the email button instead.", lang)
+          )}
         </motion.div>
       )}
     </section>

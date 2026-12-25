@@ -536,6 +536,29 @@ Built without external UI component libraries, the site leverages a custom react
 
 export const githubUsername = "abdu-63";
 
+// Real preview images stored in public/projects (1280x800 webp)
+export const projectCovers: Record<string, string> = {
+  soma: "soma.webp",
+  poulpo: "poulpo.webp",
+  aeris: "aeris.webp",
+  "Test-Attack": "test-attack.webp",
+  "cinelyon-app": "cinelyon-app.webp",
+  cinelyon: "cinelyon.webp",
+  hodos: "hodos.webp",
+  PlayStream: "playstream.webp",
+  Plumo: "plumo.webp",
+  converto: "converto.webp",
+  facto: "facto.webp",
+  qwirkle: "qwirkle.webp",
+  "Hide-Letterboxd-Rating": "letterboxd.webp",
+  portfolio: "portfolio.webp",
+  "green-paysages": "green-paysages.webp",
+  BeeperLite: "beeperlite.webp",
+  chatbot: "chatbot.webp",
+  storedo: "storedo.webp",
+  "quizz-sql": "quizz-sql.webp",
+};
+
 export const excludedRepos = [
   "LearnC",
   "ece-web",
@@ -556,20 +579,22 @@ export const excludedRepos = [
 
 export const profile = {
   name: "Abdu",
+  fullName: "Rahman Palta",
   email: "abdur.palta@icloud.com",
+  linkedin: "https://www.linkedin.com/in/rahman-palta/",
   avatar: `${import.meta.env.BASE_URL}photo-de-profil.jpg`,
   role: {
-    fr: "Développeur Fullstack & Mobile",
-    en: "Fullstack & Mobile Engineer",
+    fr: "Étudiant Développeur Data & IA",
+    en: "Data & AI Student Developer",
   },
   tagline: {
-    fr: "Spécialisé dans la création d'applications web performantes, d'apps mobiles iOS/Android et de logiciels desktop sur mesure.",
-    en: "Specialized in building high-performance web applications, native mobile apps, and custom desktop software.",
+    fr: "Étudiant en Bachelor Développeur Data & IA à l'ECE Lyon, je conçois des applications web, mobiles iOS/Android et des logiciels desktop sur mesure.",
+    en: "Bachelor Data & AI student at ECE Lyon, building web applications, iOS/Android mobile apps and custom desktop software.",
   },
   location: "Lyon, France",
   availability: {
-    fr: "Disponible pour projets & opportunités",
-    en: "Available for projects & freelance",
+    fr: "Recherche un stage en développement logiciel",
+    en: "Looking for a software development internship",
   },
 };
 
